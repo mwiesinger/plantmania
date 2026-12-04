@@ -57,9 +57,10 @@ Taken from the owner's home. Use these, or tones between them; add no saturated 
 
 ## Showing light and humidity
 
-- Only while a plant is picked up: the floor shows as a grid of tiles, and every tile and surface shows what it offers. A tile: a warm tint by its light, plus 1 to 3 small suns and 1 to 3 small drops. A surface (shelf, ledge, sill): a small card with three suns and three drops, filled up to its level.
-- A spot that matches what the picked-up plant wants gets a white outline with a soft green fill (a card gets a green border).
+- Only while a plant is picked up: the floor shows as a grid of tiles, and every tile and surface shows what it offers. A tile: a warm tint by its light, plus 1 to 3 small suns and 1 to 3 small drops. A surface (shelf board, sideboard, ledge, sill) with free space: a dashed white ring marking the space, with a small chip of the same suns and drops above it.
+- A spot that matches what the picked-up plant wants gets a white outline with a soft green fill (a ring turns solid green, its chip gets a green border).
 - The picked-up plant shows what it wants with the same badges, so a match is read at a glance. Never colour alone: rays and drops are counted shapes.
+- Plants go on the floor and on furniture wherever there is room: shelf boards, the sideboard, ledges, sills, wall holders, hooks. Decorations (books, baskets, vases) fill part of a surface and leave the rest free; a piece of furniture blocks the floor tile it stands on.
 - Nothing permanent clutters the room when no plant is picked up: no grid, no numbers.
 - Light on the floor comes from the sun patch drawn there: a tile mostly in the patch is high, partly in it medium, outside it low (medium right by the window). What she sees is the rule.
 - A tall plant's shadow cuts the sun patch in the sun's direction, and the tiles in it lose light.
