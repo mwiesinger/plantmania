@@ -23,7 +23,7 @@
   - `rules`: the pure simulation. Given a level and a state (where each plant is, the day, pest stages), it says each plant's mood and advances one day (pests appear, grow, spread, clear; calendar events apply). A floor tile's light comes from the window's sun patch, minus the shadows of tall plants; a spot's humidity rises with each neighbouring plant. No DOM, no clock, no randomness, so `bun test` covers it.
   - `levels`: the level list, in play order. The rooms and spots (floor tiles and surfaces; light, humidity, which spots neighbour each other; spots in different rooms are never neighbours) are defined once; each level is data on top: its stage of the year (which changes spot light and humidity), the plants it adds (preferred light and humidity, tolerances, any pests they arrive with), default positions for plants not carried over, length in days, calendar events, helpers. The stats command reads the total from this list.
   - `solver`: a search over placements and moves used only by tests, proving each level is solvable, reporting its fewest moves, and checking that neither "preferred light, ignore pests" nor the previous level's solving layout solves it.
-  - `view`: lays out the screen, draws the state with `art`, animates changes (`style.md`, Motion) and turns taps into moves (tap a plant, then a spot).
+  - `view`: lays out the screen, draws the state with `art` through a camera (the SVG viewBox), so a tap-to-zoom can be added later without redrawing anything, animates changes (`style.md`, Motion) and turns taps into moves (tap a plant, then a spot).
   - `art`: the drawings, as functions that return SVG: the isometric projection helper, the palette from `style.md`, rooms and furniture, one module per plant species (taking its mood and pest stage), pots, pests, badges, helpers. No game rules here.
   - `playlog`: appends events to local storage and exports them as `playlog.json`.
 - `src/server/`: the scaffold's Bun server, reduced to serving `dist/` and `/health`. No routes under `/api`, no SQLite.
@@ -44,3 +44,5 @@
 - The exact light and humidity scales (start with 3 levels each: low, medium, high) and plant tolerances. Settle while designing levels 2 and 3.
 - The living room's and kitchen's spots and the owner's plants. Settle before Phase 3 is filed.
 - Whether progress needs its own storage or is always derived from the play log. Settle in Phase 3.
+- Pot sizes (a small pot fits any spot, a large pot only a large spot). Settle when Phase 2 is filed, together with tall plants.
+- Tap-to-zoom. Settle at the Phase 3 playtest.
