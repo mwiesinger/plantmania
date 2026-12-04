@@ -29,12 +29,13 @@ export function renderRoom(level: Level, state: State, selected: PlantId | null)
     badges += badge;
   }
   s += badges;
-  if (selected) s += spots(level).filter((sp) => !sp.tile).map((sp) => surface(sp, !occupied.has(sp.id))).join("");
+  if (selected) s += spots(level).map((sp) => offer(sp, !occupied.has(sp.id))).join("");
   return s + "</svg>";
 }
 
 const depth = (s: Spot) => s.at.x + s.at.y;
 
+/** A floor tile under the plants: tinted by its light, with its suns and drops when nothing stands on it. */
 function tile(level: Level, sp: Spot, free: boolean): string {
   const [i, j] = sp.tile!;
   const size = level.room.floor.tileSize, e = 0.07;
@@ -46,17 +47,22 @@ function tile(level: Level, sp: Spot, free: boolean): string {
   return s + "</g>";
 }
 
-function surface(sp: Spot, free: boolean): string {
+/**
+ * Over the plants: a surface's dashed ring, and a chip of suns and drops for every spot whose
+ * tile does not already show them. On an occupied spot the chip sits over the plant's pot, so it
+ * stays by its own spot and never reaches a board above.
+ */
+function offer(sp: Spot, free: boolean): string {
+  if (sp.tile && free) return "";
   const [x, y] = project(sp.at.x, sp.at.y, sp.at.z);
   let s = `<g data-spot="${sp.id}">`;
-  s += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="14" ry="9" fill="transparent"/>`;
-  s += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="12" ry="5" fill="rgba(255,255,255,.35)" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="3 2.5"/>`;
-  if (free) {
-    const w = 6 * Math.max(sp.light, sp.humidity) + 10;
-    s += `<rect x="${n(x - w / 2)}" y="${n(y - 26)}" width="${w}" height="20" rx="7" fill="${C.white}" opacity=".95" stroke="${C.sand}"/>`;
-    s += glyphs(sp, x, y - 16);
+  if (!sp.tile) {
+    s += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="14" ry="9" fill="transparent"/>`;
+    s += `<ellipse cx="${n(x)}" cy="${n(y)}" rx="12" ry="5" fill="rgba(255,255,255,.35)" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="3 2.5"/>`;
   }
-  return s + "</g>";
+  const w = 6 * Math.max(sp.light, sp.humidity) + 10;
+  s += `<rect x="${n(x - w / 2)}" y="${n(y - 26)}" width="${w}" height="20" rx="7" fill="${C.white}" opacity=".95" stroke="${C.sand}"/>`;
+  return s + glyphs(sp, x, y - 16) + "</g>";
 }
 
 /** The spot's light as counted suns above its humidity as counted drops. */

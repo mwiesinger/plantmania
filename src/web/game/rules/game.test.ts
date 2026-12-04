@@ -28,10 +28,19 @@ describe("spider mites on the calathea", () => {
     expect(state.mites.calathea).toBe(0);
   });
 
-  test("no mites on a spot that is dark or humid", () => {
-    const state = nextDay(level, start(level));
+  test("no mites on a spot that is only dark or only humid", () => {
+    let state = nextDay(level, start(level));
     expect(state.mites.cactus).toBe(0);
     expect(state.mites.fern).toBe(0);
+    // Tile 4-0 is drier than the fern wants, but not brighter.
+    state = nextDay(level, move(level, start(level), "fern", "tile-4-0"));
+    expect(state.mites.fern).toBe(0);
+  });
+
+  test("mites stay on a spot the plant doesn't like, even where they don't grow", () => {
+    // The bottom shelf is as dark as the calathea wants, but drier: no new mites, no clearing.
+    const state = nextDay(level, move(level, nextDay(level, start(level)), "calathea", "shelf-bottom"));
+    expect(state.mites.calathea).toBe(1);
   });
 });
 

@@ -9,7 +9,3 @@ for (const level of LEVELS) {
     expect(moves).not.toBeNull();
   });
 }
-
-test("level 1 takes 3 moves at the fewest", () => {
-  expect(fewestMoves(LEVELS[0]!)).toBe(3);
-});

@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { project } from "../art/iso";
+import { C } from "../art/palette";
 import { sunPatch } from "../rules/light";
 import { LEVELS } from "../levels";
 import { move, nextDay, spots, start } from "../rules/game";
@@ -20,11 +21,18 @@ test("the sun patch is drawn where the rules put it", () => {
   expect(svg).toContain(`${+first[0].toFixed(1)},${+first[1].toFixed(1)}`);
 });
 
-test("picking up a plant shows every spot as a tap target; nothing shows otherwise", () => {
-  const idle = renderRoom(level, start(level), null);
-  const picked = renderRoom(level, start(level), "calathea");
-  for (const s of spots(level)) expect(picked).toContain(`data-spot="${s.id}"`);
-  expect(idle).not.toContain('data-spot="tile-3-3"');
+test("a picked-up plant shows every spot's light and humidity as counted suns and drops, occupied or not", () => {
+  // Picking up the calathea leaves the fern on the ledge; picking up the fern leaves the calathea on a tile.
+  for (const selected of ["calathea", "fern"]) {
+    const svg = renderRoom(level, start(level), selected);
+    for (const s of spots(level)) {
+      // The spot's own groups (a plant's group also names its plant).
+      const groups = [...svg.matchAll(new RegExp(`<g data-spot="${s.id}">(.*?)</g>`, "g"))].map((m) => m[1]!).join("");
+      expect(groups).not.toBe("");
+      expect([count(groups, `fill="${C.sunBadge}"`), count(groups, `fill="${C.dropBadge}"`)]).toEqual([s.light, s.humidity]);
+    }
+  }
+  expect(renderRoom(level, start(level), null)).not.toContain('data-spot="tile-3-3"');
 });
 
 test("the screen shows the day, the buttons and, after the last day, a kind outcome", () => {
