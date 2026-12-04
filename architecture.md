@@ -1,8 +1,8 @@
 # Architecture
 
 ## Stack
-- Bun (runtime, package manager, test runner), TypeScript strict, Vite for the browser build, plain DOM for the game (no UI or game framework in the game).
-- Why: the bootcamp's supported stack, with the same commands on Windows, macOS and Linux. A tap-to-place puzzle needs no framework; plain DOM keeps it small.
+- Bun (runtime, package manager, test runner), TypeScript strict, Vite for the browser build, plain DOM and inline SVG for the game (no UI or game framework, no 3D or game engine).
+- Why: the bootcamp's supported stack, with the same commands on Windows, macOS and Linux. A tap-to-place puzzle needs no framework; plain DOM keeps it small. SVG draws the detailed dollhouse rooms sharp at any size, with every spot and plant a tappable element.
 - No database and no API. The game is a static site; the small Bun server from the scaffold stays only to serve the built game and `/health` locally for the factory's app checks.
 - Phase 1 replaces the placeholder React screen: `src/web/main.tsx` mounts the game into the page with plain DOM. React may be removed from the dependencies once nothing imports it.
 
@@ -23,7 +23,8 @@
   - `rules`: the pure simulation. Given a level and a state (where each plant is, the day, pest stages), it says each plant's mood and advances one day (pests appear, grow, spread, clear; calendar events apply). No DOM, no clock, no randomness, so `bun test` covers it.
   - `levels`: the level list, in play order. The rooms and spots (light, humidity, which spots neighbour each other; spots in different rooms are never neighbours) are defined once; each level is data on top: its stage of the year (which changes spot light and humidity), the plants it adds (preferred light and humidity, tolerances, any pests they arrive with), default positions for plants not carried over, length in days, calendar events, helpers. The stats command reads the total from this list.
   - `solver`: a search over placements and moves used only by tests, proving each level is solvable, reporting its fewest moves, and checking that neither "preferred light, ignore pests" nor the previous level's solving layout solves it.
-  - `view`: renders the state to DOM and turns taps into moves (tap a plant, then a spot).
+  - `view`: lays out the screen, draws the state with `art`, animates changes (`style.md`, Motion) and turns taps into moves (tap a plant, then a spot).
+  - `art`: the drawings, as functions that return SVG: the isometric projection helper, the palette from `style.md`, rooms and furniture, one module per plant species (taking its mood and pest stage), pots, pests, badges, helpers. No game rules here.
   - `playlog`: appends events to local storage and exports them as `playlog.json`.
 - `src/server/`: the scaffold's Bun server, reduced to serving `dist/` and `/health`. No routes under `/api`, no SQLite.
 - `scripts/stats.ts`: `bun run stats`. Reads a play log file and the level list, prints the five lines defined in `PRD.md`'s bet, zeros when there is no file.

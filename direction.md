@@ -9,14 +9,15 @@ Plantmania is a cozy, phone-first browser puzzle game, made as a personal gift: 
 - Rooms that carry over and fill up: plants stay where she left them, new ones arrive, and the rooms slowly become a jungle.
 - Calm: no dying plants, no timers, no fail screens. A level ends only when solved or reset.
 - Played by tapping on a phone, from a public link, with progress and a play log kept on the device.
+- Beautiful in a cozy way: a detailed, warm, angled dollhouse view of our own home in low winter sun, with plants drawn so each species is recognisable. `style.md` describes the look.
 
 ## It is not
 - A game where plants die, or with timers, lives or any fail state.
 - Online: no accounts, server, leaderboards, or automatic upload of play data.
 - Monetized: no ads, no purchases.
 - A plant-care guide: light and humidity preferences are game rules, not advice.
-- Built on another game's name, art, characters or levels.
-- Audio, hand-drawn or photographic art, rooms beyond the living room and kitchen, or replaying earlier levels, this release.
+- Built on another game's name, art, characters, levels or look.
+- Audio, photographs or art traced from them, real 3D, rooms beyond the living room and kitchen, or replaying earlier levels, this release.
 
 ## Principles
 - Cozy beats hard: a level should take 2 to 6 attempts, not 1 and not 20.
@@ -24,6 +25,7 @@ Plantmania is a cozy, phone-first browser puzzle game, made as a personal gift: 
 - A new mechanic earns its place only if it creates a placement trade-off a level uses.
 - Change the ask, not the room: every level changes the plant set, the season's conditions or the pest situation, so the previous solution never works again. A level that repeats an earlier solution is a chore, and a bug.
 - The game never needs the network after it loads.
+- The room changing is the reward: bare at the first level, a lush jungle by the last, and every change of state is seen, not just read.
 
 ## Current release
 See `PRD.md`.

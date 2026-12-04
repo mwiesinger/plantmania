@@ -6,6 +6,7 @@ A cozy, phone-first browser puzzle game: place houseplants around rooms of a rea
 - What's in and out of scope: `direction.md`
 - Stack, how it runs, and the shape: `architecture.md`
 - Conventions every change follows: `engineering.md`
+- How it looks and feels: `style.md`
 
 Quick commands:
 - `bun install` then `bun run dev`

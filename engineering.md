@@ -12,4 +12,5 @@
 - **Event names live in one list:** `EVENT_TYPES` in `src/web/game/playlog.ts`; the game and `scripts/stats.ts` import it rather than typing the strings.
 - **Secrets:** none this release. If one is ever added, read it from the environment and list it in `.env.example` with a fake value.
 - **UI:** every screen works at 390 px wide by tapping alone; tap targets are at least 44 px; plant mood and pest stage are shown by shape or icon, not colour alone.
+- **Look:** everything drawn follows `style.md` (camera, palette, shading, plants, motion, words); review checks it. Art is inline SVG made in code in `src/web/game/art/`: no image files from elsewhere, no photographs, no emoji standing in for art. Each species is one drawing that takes the plant's state (happy, drooping, pest and stage) as input. Drawing code reads the game state and never changes it. A pull request that changes how something looks says in its description what now looks different.
 - **Small changes:** one outcome per pull request.

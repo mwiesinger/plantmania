@@ -43,6 +43,7 @@ A generic puzzle game is a nice present; one set in your own home, with your own
 ## Outcome
 
 - Opening a link on a phone shows a title screen with a personal note, then 12 levels set in the owner's living room and kitchen, running through an Alpine winter, from the first cold days into spring.
+- The rooms are drawn in detail as an angled dollhouse view of the owner's own living room and kitchen: white walls, sand textiles, oak and rattan, low winter sun laying warm patches across the floor, the mountains outside. Every plant is recognisable by species and reacts when moved: it sways when happy, droops when not, and shows its pests on its leaves. `style.md` describes the look.
 - The rooms fill up as she plays: plants stay where she left them, each level brings one or two new ones, and the space slowly turns into a jungle.
 - Every level changes what the rooms ask of her (a new plant set, the season's light and heating, a new pest situation), so the previous level's layout never solves the next one.
 - Each level is a few days long: the player places plants in spots with different light and humidity, presses "Next day", and watches plants perk up or droop and pests appear, grow or spread.
@@ -57,6 +58,7 @@ A generic puzzle game is a nice present; one set in your own home, with your own
 - Play data stays on the player's device; it leaves only when the player presses "Export play log".
 - After the page loads, the game makes no network requests.
 - Every shipped level is solvable, proven by a test.
+- All art is drawn in code in this repository, in the style of `style.md`: no photographs, nothing traced from photographs, and nothing taken from another game.
 
 ## Acceptance
 
@@ -67,6 +69,7 @@ A generic puzzle game is a nice present; one set in your own home, with your own
 - [ ] Each level shows a calendar of the coming days' events, and the events happen on those days.
 - [ ] The quarantine shelf and the ladybird each solve at least one level that can't be solved without them, shown by the level tests.
 - [ ] A test proves each of the 12 levels is solvable, that putting every plant in its preferred light while ignoring pests does not solve it, and that the layout that solved the previous level, kept unchanged, does not solve it.
+- [ ] Every room, piece of furniture, plant, pot, pest stage and helper is drawn in the style of `style.md`; each plant's species is recognisable without its label, and the season shows in the light.
 - [ ] The 12 levels move through at least three stages of the year (early winter, deep winter, spring), and each stage changes the light or humidity of at least one spot.
 - [ ] `bun run stats` prints the five lines from "The bet", and the numbers match a hand count over a sample play log.
 
@@ -76,11 +79,12 @@ The factory files one phase at a time. Each phase leaves the game playable.
 
 ### Phase 1: One level, end to end, with stats
 
-- **Proves:** the whole loop works: place plants, advance days, see a pest coming, solve or reset, and have every attempt measured.
-- **Outcome:** on a phone or laptop, the player opens the page and plays one rough, placeholder level (a sunny window, a shady shelf and a bathroom ledge, with the shelf and ledge next to each other; a cactus, a fern and a calathea, drawn as simple shapes or emoji) from start to "Solved". The owner exports the play log and reads it with one command.
+- **Proves:** the whole loop works, and looks the part: place plants, advance days, see a pest coming, solve or reset, and have every attempt measured, in a room drawn the way the finished game will look.
+- **Outcome:** on a phone or laptop, the player opens the page and plays one rough, placeholder level (a sunny window, a shady shelf and a bathroom ledge, with the shelf and ledge next to each other; a cactus, a fern and a calathea, drawn in detail in the style of `style.md`) from start to "Solved". The owner exports the play log and reads it with one command.
 - **Acceptance:**
   - [ ] The game starts with one command; tapping a plant and then a spot moves it, each plant shows happy or drooping right away, "Next day" advances, and the 3-day level shows "Solved" when every plant is happy and pest-free at the end of day 3.
   - [ ] Spider mites appear on the calathea after a day in the sunny, dry window (day 1 faint webbing, day 2 a visible infestation) and clear a day after it is moved away; a test checks this without a browser.
+  - [ ] The level is drawn as an angled dollhouse room in the style of `style.md` and fits a 390 px wide screen: the window's sun patch lies on the floor, the cactus, fern and calathea are recognisable without labels, happy and drooping show in each plant's pose and a badge, both mite stages show on the calathea's leaves, and a picked-up plant shows what each spot offers.
   - [ ] Level started, attempt reset and level solved are logged with a timestamp and survive a page reload; "Reset level" ends the attempt and starts a new one; "Export play log" downloads `playlog.json`.
   - [ ] `bun run stats` prints the five lines from "The bet" with correct numbers for a hand-written sample log, and the zero lines (`levels_solved: 0/1 (0%)`) with no file.
   - [ ] One command runs every test, and CI runs it on every pull request.
@@ -102,7 +106,7 @@ The factory files one phase at a time. Each phase leaves the game playable.
 - **Outcome:** the levels are set in the owner's real living room and kitchen with the owner's real plants, the layout fits a phone held upright, the game is published at a public link, and the rooms carry over from level to level, filling up as she goes.
 - **Acceptance:**
   - [ ] The game is published at a public link on every merge to the main branch, and opens and plays by tapping alone on a 390 px wide phone screen.
-  - [ ] Levels 1 to 3 are set in the owner's living room and kitchen with plants from the owner's list, and three more levels in those rooms bring the total to 6; the solvability test covers all 6.
+  - [ ] Levels 1 to 3 are set in the owner's living room and kitchen, drawn in the style of `style.md` with their own furniture and details, with plants from the owner's list each drawn as its species, and three more levels in those rooms bring the total to 6; the solvability test covers all 6.
   - [ ] Both rooms show on one phone screen (or switch with one tap), and a plant can be moved between them; spots in different rooms are never neighbours, so pests don't spread between rooms.
   - [ ] Each level starts with the plants where she left them at the end of the previous level, plus one or two new arrivals; "Reset level" returns to that start. Levels unlock in order, and progress survives closing and reopening the browser.
 - **Before Phase 4 is filed:** Phase 3 is merged, and the owner opens the public link on their own phone and solves one level start to finish.
@@ -113,6 +117,7 @@ The factory files one phase at a time. Each phase leaves the game playable.
 - **Outcome:** the 12 levels run from early winter into spring, a calendar warns of coming events, the quarantine shelf and the ladybird give new ways out, and the game opens with a title screen and a personal note. A hidden screen shows the stats and the export button.
 - **Acceptance:**
   - [ ] Each level shows a calendar of the coming days, with at least three kinds of event (a new plant arrives; the heating comes on and lowers humidity everywhere; a curtain or a dry Föhn day), and each happens on the day shown.
+  - [ ] Each season looks different in the room: the length and colour of the sun patches and the snow outside change from early winter to spring, and every calendar event shows in the scene on its day.
   - [ ] The quarantine shelf (in the kitchen; a plant on it can't catch or spread pests, but gets poor light) and the ladybird (clears mealybugs from one plant) each appear in at least one level the tests show can't be solved without them.
   - [ ] There are 12 levels across at least three stages of the year (early winter, deep winter, spring), each stage changing the light or humidity of at least one spot; the level tests (solvable, not "preferred light", not the previous layout) cover all 12.
   - [ ] The game opens on a title screen with the owner's personal note; a hidden screen (reached from the title screen) shows the five stats lines and the export button.
@@ -125,9 +130,9 @@ The factory files one phase at a time. Each phase leaves the game playable.
 - Replaying an earlier level once later ones are played (the rooms have moved on); rooms beyond the living room and kitchen.
 - Accounts, a server, online play, leaderboards, or sending play data anywhere automatically.
 - Ads, purchases, or anything that asks for money.
-- Hand-drawn or photographic art; simple shapes and emoji this release.
+- Photographs, art traced from photographs, real 3D or a rotating camera.
 - Plant-care advice that claims to be accurate for real plants.
-- Any name, art, characters or levels from existing games: Plantmania is original.
+- Any name, art, characters, levels or look from existing games: Plantmania is original. It shares the cozy feel of plant-arranging puzzle games, not their assets (see `style.md`).
 
 ## Open questions
 
@@ -142,5 +147,7 @@ The factory files one phase at a time. Each phase leaves the game playable.
 - [ ] Confirm: `bun run stats` reads one player's exported log at a time. With several recipients, run it once per file.
 - [ ] Confirm: the mealybug rule (appear when a plant has neighbours on both sides, spread daily to neighbours, clear after a day alone). Tune after Phase 2's playtest.
 - [ ] Confirm: the game is published from a public repository, so anyone with the link can play it.
-- [ ] Confirm: the factory starts on December 2, 2026 (bootcamp day), leaving 22 days before the gift. Target: Phase 2 merged by December 9, Phase 3 by December 14, Phase 4 by December 20, leaving 4 days to play through on a phone. If Phase 4 slips past December 20, ship fewer levels (at least 8) and change the bet's level count to match.
+- [ ] Confirm: the rooms and plants are drawn in detail as inline SVG in code, an angled dollhouse view in the style of `style.md`, not emoji or simple shapes. This adds work to every phase that adds rooms, plants or levels.
+- [ ] Confirm: the owner's room photos stay out of the public repository; the owner describes the rooms in words (spots, furniture, light, neighbours) before Phase 3 is filed.
+- [ ] Confirm: the factory starts on December 2, 2026 (bootcamp day), leaving 22 days before the gift. Target: Phase 2 merged by December 10, Phase 3 by December 14, Phase 4 by December 20, leaving 4 days to play through on a phone. If Phase 4 slips past December 20, ship fewer levels (at least 8) and change the bet's level count to match.
 - [ ] Open: how the recipient gets the play log back to the owner on January 7 (message the file, or the owner exports it on their phone). Settle before Christmas.
