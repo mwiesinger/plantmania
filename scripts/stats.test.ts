@@ -112,9 +112,9 @@ test("with no path the command reads playlog.json in the folder it runs in", () 
   });
 });
 
-test("with no log file the command prints the zero lines against the game's level count", () => {
+test("with no path and no playlog.json the command prints the zero lines against the game's level count", () => {
   inTempDir((dir) => {
-    const p = run(dir, join(dir, "playlog.json"));
+    const p = run(dir);
     expect(p.exitCode).toBe(0);
     expect(p.stdout.toString().trim().split(/\r?\n/)).toEqual([
       "play_days: 0",
@@ -123,6 +123,15 @@ test("with no log file the command prints the zero lines against the game's leve
       "median_attempts_per_solved_level: 0",
       "abandoned_levels: 0",
     ]);
+  });
+});
+
+test("a path given that does not exist is an error, not zeros", () => {
+  inTempDir((dir) => {
+    const p = run(dir, join(dir, "mine.json"));
+    expect(p.exitCode).not.toBe(0);
+    expect(p.stdout.toString()).toBe("");
+    expect(p.stderr.toString()).toContain("not found");
   });
 });
 

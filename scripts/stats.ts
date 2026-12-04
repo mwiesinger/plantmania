@@ -1,6 +1,6 @@
 // `bun run stats [path]`: prints the bet's five numbers (PRD.md, "The bet") from one player's exported play log,
-// `playlog.json` in the working folder unless a path is given (`bun run` works in the project folder). With no file
-// it prints the same five lines with zeros.
+// `playlog.json` in the working folder unless a path is given (`bun run` works in the project folder). With no path
+// and no playlog.json it prints the same five lines with zeros; a path given that does not exist is an error.
 import { existsSync, readFileSync } from "node:fs";
 import { LEVELS } from "../src/web/game/levels";
 import { EVENT_TYPES, type PlayEvent } from "../src/web/game/playlog";
@@ -42,8 +42,14 @@ function median(values: number[]): number {
   return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 }
 
+function fail(message: string): never {
+  console.error(`stats: ${message}`);
+  process.exit(1);
+}
+
 if (import.meta.main) {
-  const path = process.argv[2] ?? "playlog.json";
+  const named = process.argv[2];
+  const path = named ?? "playlog.json";
   let events: PlayEvent[] = [];
   if (existsSync(path)) {
     try {
@@ -51,9 +57,8 @@ if (import.meta.main) {
       if (!Array.isArray(parsed)) throw new Error("not a list of events");
       events = parsed;
     } catch (error) {
-      console.error(`stats: ${path} is not a play log (${error instanceof Error ? error.message : error})`);
-      process.exit(1);
+      fail(`${path} is not a play log (${error instanceof Error ? error.message : error})`);
     }
-  }
+  } else if (named !== undefined) fail(`${path} not found`);
   console.log(stats(events, LEVELS.length).join("\n"));
 }

@@ -35,7 +35,7 @@ A generic puzzle game is a nice present; one set in your own home, with your own
   median_attempts_per_solved_level: <whole number, 0 when there are none>
   abandoned_levels: <levels started but never solved>
   ```
-  With no play log it prints the same five lines with zeros (for example `levels_solved: 0/12 (0%)` once the game has 12 levels). The total comes from the game's level list. Phase 1 builds this command.
+  With no path given and no `playlog.json` it prints the same five lines with zeros (for example `levels_solved: 0/12 (0%)` once the game has 12 levels); a path given that does not exist is an error. The total comes from the game's level list. Phase 1 builds this command.
 - **Threshold:** `play_days` is at least 4, `levels_solved` is at least 75% of 12 levels, and `median_attempts_per_solved_level` is between 2 and 6.
 - **Window:** the 14 days from Christmas Day: December 25, 2026 through January 7, 2027.
 - **Wrong if:** they play on fewer than 4 days (a nice gesture, but not a game they wanted to return to), solve under 75% of levels (too hard or too confusing), or the median solved level takes 1 attempt (no real puzzle) or more than 6 (frustrating rather than cozy).
@@ -86,7 +86,7 @@ The factory files one phase at a time. Each phase leaves the game playable.
   - [ ] Spider mites appear on the calathea after a day in the sunny, dry window (day 1 faint webbing, day 2 a visible infestation) and clear a day after it is moved away; a test checks this without a browser.
   - [ ] The level is drawn as an angled dollhouse room in the style of `style.md` and fits a 390 px wide screen: the window's sun patch lies on the floor, the cactus, fern and calathea are recognisable without labels, happy and drooping show in each plant's pose and a badge, both mite stages show on the calathea's leaves, and a picked-up plant shows the floor's tiles and what every tile and surface offers, outlining the spots it would love. `docs/mockup-level-1.html` shows the look.
   - [ ] Level started, attempt reset and level solved are logged with a timestamp and survive a page reload; "Reset level" ends the attempt and starts a new one; "Export play log" downloads `playlog.json`.
-  - [ ] `bun run stats` prints the five lines from "The bet" with correct numbers for a hand-written sample log, and the zero lines (`levels_solved: 0/1 (0%)`) with no file.
+  - [ ] `bun run stats` prints the five lines from "The bet" with correct numbers for a hand-written sample log, and the zero lines (`levels_solved: 0/1 (0%)`) with no path given and no `playlog.json`.
   - [ ] One command runs every test, and CI runs it on every pull request.
 - **Before Phase 2 is filed:** Phase 1 is merged, and the owner plays the level once with the calathea left on the window (mites appear) and once correctly (solved), exports the log, and sees `bun run stats` count 1 level started, 1 solved, with at least 2 attempts.
 

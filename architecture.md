@@ -27,7 +27,7 @@
   - `art`: the drawings, as functions that return SVG: the isometric projection helper, the palette from `style.md`, rooms and furniture, one module per plant species (taking its mood and pest stage), pots, pests, badges, helpers. No game rules here.
   - `playlog`: appends events to local storage and exports them as `playlog.json`.
 - `src/server/`: the scaffold's Bun server, reduced to serving `dist/` and `/health`. No routes under `/api`, no SQLite.
-- `scripts/stats.ts`: `bun run stats`. Reads a play log file and the level list, prints the five lines defined in `PRD.md`'s bet, zeros when there is no file.
+- `scripts/stats.ts`: `bun run stats`. Reads a play log file and the level list, prints the five lines defined in `PRD.md`'s bet; zeros when no path is given and there is no `playlog.json`, an error when a path given does not exist.
 - Tests are `*.test.ts` beside the code.
 
 ## Data
