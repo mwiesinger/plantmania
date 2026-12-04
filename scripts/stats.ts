@@ -1,12 +1,59 @@
-// `bun run stats`: prints the PRD's bet signal. Phase 1 replaces the numbers with the bet's own,
-// keeping two rules: it prints the same format whether or not any data exists yet (zeros on a
-// fresh clone), and it reads event names from EVENT_TYPES rather than typing them.
-import { existsSync } from "node:fs";
+// `bun run stats [path]`: prints the bet's five numbers (PRD.md, "The bet") from one player's exported play log,
+// `playlog.json` in the project folder unless a path is given. With no file it prints the same five lines with zeros.
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { EVENT_TYPES, countEvents, openDb } from "../src/server/db";
+import { LEVELS } from "../src/web/game/levels";
+import { EVENT_TYPES, type PlayEvent } from "../src/web/game/playlog";
 
-const path = join(process.env.DATA_DIR ?? "data", "app.db");
-const counts = existsSync(path)
-  ? countEvents(openDb(path))
-  : Object.fromEntries(EVENT_TYPES.map((t) => [t, 0]));
-for (const type of EVENT_TYPES) console.log(`${type} ${counts[type]}`);
+const [STARTED, RESET, SOLVED] = EVENT_TYPES;
+
+/** The five lines, counted from the events in the order they happened. An attempt starts when a level is
+ * opened or reset; a solved level's attempts are counted up to its first solve. */
+export function stats(events: readonly PlayEvent[], totalLevels: number): string[] {
+  const playDays = new Set<string>();
+  const started = new Set<string>();
+  const attempts = new Map<string, number>();
+  const solvedAttempts = new Map<string, number>();
+  for (const e of events) {
+    if (e.type === STARTED) {
+      playDays.add(e.date);
+      started.add(e.level);
+    }
+    if (solvedAttempts.has(e.level)) continue;
+    if (e.type === STARTED || e.type === RESET) attempts.set(e.level, (attempts.get(e.level) ?? 0) + 1);
+    if (e.type === SOLVED) solvedAttempts.set(e.level, attempts.get(e.level) ?? 0);
+  }
+  const solved = solvedAttempts.size;
+  const percent = totalLevels ? Math.round((100 * solved) / totalLevels) : 0;
+  const abandoned = [...started].filter((level) => !solvedAttempts.has(level)).length;
+  return [
+    `play_days: ${playDays.size}`,
+    `levels_started: ${started.size}`,
+    `levels_solved: ${solved}/${totalLevels} (${percent}%)`,
+    `median_attempts_per_solved_level: ${Math.round(median([...solvedAttempts.values()]))}`,
+    `abandoned_levels: ${abandoned}`,
+  ];
+}
+
+function median(values: number[]): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+}
+
+if (import.meta.main) {
+  const path = process.argv[2] ?? join(import.meta.dir, "..", "playlog.json");
+  let events: PlayEvent[] = [];
+  if (existsSync(path)) {
+    try {
+      const parsed: unknown = JSON.parse(readFileSync(path, "utf8"));
+      if (!Array.isArray(parsed)) throw new Error("not a list of events");
+      events = parsed;
+    } catch (error) {
+      console.error(`stats: ${path} is not a play log (${error instanceof Error ? error.message : error})`);
+      process.exit(1);
+    }
+  }
+  console.log(stats(events, LEVELS.length).join("\n"));
+}

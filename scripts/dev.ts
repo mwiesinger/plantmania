@@ -1,4 +1,4 @@
-// `bun run dev`: the API server (restarting on changes) and the Vite dev server together,
+// `bun run dev`: the Bun server (restarting on changes) and the Vite dev server together,
 // the same way on Windows, macOS and Linux.
 export {};
 

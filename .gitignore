@@ -1,6 +1,6 @@
 node_modules/
 dist/
-data/
+playlog.json
 .env
 *.log
 .DS_Store
