@@ -3,10 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>App</title>
+    <title>Plantmania</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #FBF8F3; color: #3B342C; font-family: ui-rounded, system-ui, sans-serif; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+      #root { max-width: 480px; margin: 0 auto; }
+      .top { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 0; }
+      .level { font-size: 13px; letter-spacing: .04em; color: #7A7168; }
+      .level b { display: block; font-size: 19px; letter-spacing: 0; margin-top: 2px; color: #3B342C; }
+      .day { font-size: 15px; font-weight: 600; }
+      svg.room { display: block; width: 100%; height: auto; }
+      svg.room [data-spot] { cursor: pointer; }
+      .note, .card { margin: 4px 22px 0; padding: 12px 14px; background: #F3EADC; border-radius: 16px; font-size: 15px; line-height: 1.4; min-height: 64px; }
+      .card.solved { background: #E3D3BC; }
+      .buttons { display: flex; gap: 10px; padding: 14px 22px 22px; }
+      button { flex: 1; min-height: 50px; border-radius: 16px; font: inherit; font-size: 16px; font-weight: 600; border: 0; cursor: pointer; }
+      .primary { background: #DDBB8C; color: #FBFAF7; box-shadow: inset 0 -3px 0 #B98F5E; }
+      .secondary { background: #FBFAF7; color: #3B342C; border: 1.5px solid #E3D3BC; }
+      button:disabled { opacity: .5; cursor: default; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/web/main.tsx"></script>
+    <script type="module" src="/src/web/main.ts"></script>
   </body>
 </html>
