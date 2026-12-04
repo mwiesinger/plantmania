@@ -118,3 +118,11 @@ ${note(level, state, selected)}
   <button type="button" class="primary" data-action="next"${over ? " disabled" : ""}>Next day</button>
 </div>`;
 }
+
+/** Below the level's controls: the play log's export, and a small notice when saving isn't working. */
+export function renderPlaylog(saved: boolean): string {
+  const notice = saved ? "" : `<p class="notice">Your progress may not be kept on this phone.</p>\n`;
+  return `${notice}<div class="buttons">
+  <button type="button" class="secondary" data-action="export">Export play log</button>
+</div>`;
+}
