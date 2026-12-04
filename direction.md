@@ -23,6 +23,7 @@ Plantmania is a cozy, phone-first browser puzzle game, made as a personal gift: 
 - Cozy beats hard: a level should take 2 to 6 attempts, not 1 and not 20.
 - Every pest must be visible before it hurts: a warning stage, a calendar, a clear cause. A surprise that feels unfair is a bug.
 - A new mechanic earns its place only if it creates a placement trade-off a level uses.
+- Plants affect each other: shade, shared humid air and walking bugs mean a spot's value depends on its neighbours. That is where the "aha" comes from, not from the number of spots.
 - Change the ask, not the room: every level changes the plant set, the season's conditions or the pest situation, so the previous solution never works again. A level that repeats an earlier solution is a chore, and a bug.
 - The game never needs the network after it loads.
 - The room changing is the reward: bare at the first level, a lush jungle by the last, and every change of state is seen, not just read.

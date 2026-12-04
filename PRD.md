@@ -64,11 +64,11 @@ A generic puzzle game is a nice present; one set in your own home, with your own
 
 - [ ] On a phone, the public link opens a title screen with a personal note and 12 levels that unlock in order; progress, and where every plant stands, survive closing and reopening the browser.
 - [ ] Each level starts with the plants where she left them at the end of the previous one, plus its new arrivals.
-- [ ] Moving a plant is two taps (plant, then spot), and every plant shows happy or drooping immediately after it moves.
+- [ ] Moving a plant is two taps (plant, then spot) within a room, and three to the other room (plant, the other room's tab, spot); every plant shows happy or drooping immediately after it moves.
 - [ ] Spider mites appear in stages on a plant left a day in a spot it can't tolerate, and clear a day after it is moved; mealybugs spread each day to plants in neighbouring spots.
 - [ ] Each level shows a calendar of the coming days' events, and the events happen on those days.
 - [ ] The quarantine shelf and the ladybird each solve at least one level that can't be solved without them, shown by the level tests.
-- [ ] A test proves each of the 12 levels is solvable, that putting every plant in its preferred light while ignoring pests does not solve it, and that the layout that solved the previous level, kept unchanged, does not solve it.
+- [ ] A test proves each of the 12 levels is solvable, that putting every plant in its preferred light while ignoring pests does not solve it, that the layout that solved the previous level, kept unchanged, does not solve it, and that it is not too easy: from level 3 on it needs at least 3 moves, and at most 5% of a fixed-seed sample of 1,000 random layouts of its plants solves it.
 - [ ] Every room, piece of furniture, plant, pot, pest stage and helper is drawn in the style of `style.md`; each plant's species is recognisable without its label, and the season shows in the light.
 - [ ] The 12 levels move through at least three stages of the year (early winter, deep winter, spring), and each stage changes the light or humidity of at least one spot.
 - [ ] `bun run stats` prints the five lines from "The bet", and the numbers match a hand count over a sample play log.
@@ -80,11 +80,11 @@ The factory files one phase at a time. Each phase leaves the game playable.
 ### Phase 1: One level, end to end, with stats
 
 - **Proves:** the whole loop works, and looks the part: place plants, advance days, see a pest coming, solve or reset, and have every attempt measured, in a room drawn the way the finished game will look.
-- **Outcome:** on a phone or laptop, the player opens the page and plays one rough, placeholder level (a sunny window, a shady shelf and a bathroom ledge, with the shelf and ledge next to each other; a cactus, a fern and a calathea, drawn in detail in the style of `style.md`) from start to "Solved". The owner exports the play log and reads it with one command.
+- **Outcome:** on a phone or laptop, the player opens the page and plays one rough, placeholder level (a floor of about 20 tiles in front of a sunny window, whose light comes from the sun patch drawn on them, plus a shady shelf and a bathroom ledge, with the shelf and ledge next to each other; a cactus, a fern and a calathea, drawn in detail in the style of `style.md`) from start to "Solved". The owner exports the play log and reads it with one command.
 - **Acceptance:**
   - [ ] The game starts with one command; tapping a plant and then a spot moves it, each plant shows happy or drooping right away, "Next day" advances, and the 3-day level shows "Solved" when every plant is happy and pest-free at the end of day 3.
   - [ ] Spider mites appear on the calathea after a day in the sunny, dry window (day 1 faint webbing, day 2 a visible infestation) and clear a day after it is moved away; a test checks this without a browser.
-  - [ ] The level is drawn as an angled dollhouse room in the style of `style.md` and fits a 390 px wide screen: the window's sun patch lies on the floor, the cactus, fern and calathea are recognisable without labels, happy and drooping show in each plant's pose and a badge, both mite stages show on the calathea's leaves, and a picked-up plant shows what each spot offers.
+  - [ ] The level is drawn as an angled dollhouse room in the style of `style.md` and fits a 390 px wide screen: the window's sun patch lies on the floor, the cactus, fern and calathea are recognisable without labels, happy and drooping show in each plant's pose and a badge, both mite stages show on the calathea's leaves, and a picked-up plant shows the floor's tiles and what every tile and surface offers, outlining the spots it would love. `docs/mockup-level-1.html` shows the look.
   - [ ] Level started, attempt reset and level solved are logged with a timestamp and survive a page reload; "Reset level" ends the attempt and starts a new one; "Export play log" downloads `playlog.json`.
   - [ ] `bun run stats` prints the five lines from "The bet" with correct numbers for a hand-written sample log, and the zero lines (`levels_solved: 0/1 (0%)`) with no file.
   - [ ] One command runs every test, and CI runs it on every pull request.
@@ -93,11 +93,14 @@ The factory files one phase at a time. Each phase leaves the game playable.
 ### Phase 2: Real tension
 
 - **Proves:** pests turn the game into a real puzzle: the obvious placement fails and a clever one works.
-- **Outcome:** mealybugs appear on crowded plants and crawl to neighbours each day. Level 2 brings a mealybug-infested new arrival; level 3 combines mites and mealybugs. Both can only be solved by trading light against pest risk, and neither is solved by the previous level's layout. Solving a level offers the next one.
+- **Outcome:** plants start to affect each other. A tall plant casts shade on the tiles behind it, away from the window. Plants next to each other share humid air, which humidity lovers need, and mealybugs appear on crowded plants and crawl to neighbours each day, so grouping helps one need and risks the other. Level 2 brings a mealybug-infested new arrival; level 3 combines mites and mealybugs. Both can only be solved by trading light against pest risk, and neither is solved by the previous level's layout. Solving a level offers the next one.
 - **Acceptance:**
   - [ ] Mealybugs appear on a plant with plants in neighbouring spots on both sides, spread each day to plants in neighbouring spots, and clear from a plant that spends a full day with no neighbours; a test covers appear, spread and clear.
+  - [ ] A tall plant casts a shadow on the floor in the sun's direction, and the tiles in it lose light; a test covers it, and the shadow is drawn across the sun patch.
+  - [ ] Each plant in a neighbouring spot raises a spot's humidity by one level, up to high; a test covers it, and at least one of levels 2 and 3 needs grouping to be solved.
+  - [ ] A level can set how many plants may be moved each day, shown under the day ("1 move left today"); levels 2 and 3 use it, the solvability test respects it, and at the Phase 2 playtest the owner decides whether it stays.
   - [ ] Levels 2 and 3 are playable, and solving a level shows a button to the next one.
-  - [ ] A test proves levels 1 to 3 are each solvable and reports the fewest moves each needs; for levels 2 and 3 it shows that neither "preferred light, ignore pests" nor the previous level's solving layout solves them.
+  - [ ] A test proves levels 1 to 3 are each solvable and reports the fewest moves each needs (at least 3 for level 3); for levels 2 and 3 it shows that neither "preferred light, ignore pests" nor the previous level's solving layout solves them.
 - **Before Phase 3 is filed:** Phase 2 is merged, and the owner plays levels 2 and 3 fresh; `bun run stats` on the exported log shows each solved, with a median of at least 2 attempts.
 
 ### Phase 3: Our home, on her phone
@@ -107,7 +110,7 @@ The factory files one phase at a time. Each phase leaves the game playable.
 - **Acceptance:**
   - [ ] The game is published at a public link on every merge to the main branch, and opens and plays by tapping alone on a 390 px wide phone screen.
   - [ ] Levels 1 to 3 are set in the owner's living room and kitchen, drawn in the style of `style.md` with their own furniture and details, with plants from the owner's list each drawn as its species, and three more levels in those rooms bring the total to 6; the solvability test covers all 6.
-  - [ ] Both rooms show on one phone screen (or switch with one tap), and a plant can be moved between them; spots in different rooms are never neighbours, so pests don't spread between rooms.
+  - [ ] One room shows at a time at full size, with a switcher ("Living room · Kitchen") whose other tab shows a badge when a plant there droops or has pests; a picked-up plant stays picked up while switching, so it can be moved to the other room; spots in different rooms are never neighbours, so pests don't spread between rooms.
   - [ ] Each level starts with the plants where she left them at the end of the previous level, plus one or two new arrivals; "Reset level" returns to that start. Levels unlock in order, and progress survives closing and reopening the browser.
 - **Before Phase 4 is filed:** Phase 3 is merged, and the owner opens the public link on their own phone and solves one level start to finish.
 
@@ -146,6 +149,8 @@ The factory files one phase at a time. Each phase leaves the game playable.
 - [ ] Confirm: an attempt starts when a level is opened or reset; attempts for a solved level are counted up to its first solve; the median is rounded to the nearest whole number.
 - [ ] Confirm: `bun run stats` reads one player's exported log at a time. With several recipients, run it once per file.
 - [ ] Confirm: the mealybug rule (appear when a plant has neighbours on both sides, spread daily to neighbours, clear after a day alone). Tune after Phase 2's playtest.
+- [ ] Confirm: shade and grouping: a tall plant's shadow falls on the tiles behind it in the sun's direction; each neighbouring plant raises humidity by one level, up to high. Tune after Phase 2's playtest.
+- [ ] Confirm: each room's spots are floor tiles plus surfaces (shelves, sills, ledges, wall holders, hooks): about 15 to 20 in the living room and 8 to 10 in the kitchen, so the rooms show one at a time at full size.
 - [ ] Confirm: the game is published from a public repository, so anyone with the link can play it.
 - [ ] Confirm: the rooms and plants are drawn in detail as inline SVG in code, an angled dollhouse view in the style of `style.md`, not emoji or simple shapes. This adds work to every phase that adds rooms, plants or levels.
 - [ ] Confirm: the owner's room photos stay out of the public repository; the owner describes the rooms in words (spots, furniture, light, neighbours) before Phase 3 is filed.

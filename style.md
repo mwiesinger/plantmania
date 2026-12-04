@@ -2,7 +2,7 @@
 
 **In one line:** a detailed, warm, angled dollhouse view of our own home in low winter sun, where every plant is drawn with care and the room slowly turns into a jungle.
 
-Every change that draws something follows this file. Review checks against it.
+Every change that draws something follows this file. Review checks against it. `docs/mockup-level-1.html` shows it: open it in a browser.
 
 ## Inspiration, and what we do not copy
 
@@ -14,7 +14,8 @@ The feel is inspired by cozy plant-arranging puzzle games such as *Urban Jungle*
 
 - A fixed, angled cutaway of one room: the floor and the two back walls are shown, the front walls are cut away, like a dollhouse seen from above at an angle (a 2:1 isometric projection: floor lines run at about 26.6° up from horizontal).
 - The room sits on a thin, soft-edged floor slab with a gentle shadow beneath it, on a warm off-white background.
-- Portrait phone first: at 390 px wide the room fills the width, with the controls below it. No camera rotation, no panning; the whole room is always in view. Phase 3 shows the two rooms one at a time, switched with one tap.
+- Portrait phone first: at 390 px wide the room fills the width, with the controls below it. No camera rotation, no panning; the whole room is always in view.
+- One room at a time, full size. With two rooms, a switcher above the room ("Living room · Kitchen") slides between them; the other room's tab carries a mood or pest badge when a plant there needs attention. A picked-up plant stays picked up while switching, so it can be placed in the other room.
 - Drawn with inline SVG in code, so it is sharp at any size and every spot and plant is its own tappable element.
 
 ## Shapes and shading
@@ -42,6 +43,7 @@ Taken from the owner's home. Use these, or tones between them; add no saturated 
 | Leaf greens | light `#8DB574`, mid `#5A8A4F`, dark `#355E3B`, deep `#22392B` |
 | Winter sun patch | `#FFE2A8` at about 55% opacity |
 | Winter sky / mountains / snow | `#CFE3F2` / `#8E9DB0` / `#FFFFFF` |
+| Sun badge / water badge | `#D9A441` / `#7FA9C4` |
 | Frost and mist | `#E8F1F7` |
 | Text | `#3B342C` on light, `#FBFAF7` on oak |
 | The red heart (one kitchen cabinet, only there) | `#E0524F` |
@@ -55,9 +57,13 @@ Taken from the owner's home. Use these, or tones between them; add no saturated 
 
 ## Showing light and humidity
 
-- Only while a plant is picked up: every spot shows what it offers. Light: a warm glow on the spot plus a sun badge with 1 to 3 rays (low, medium, high). Humidity: a soft frost-blue mist plus a droplet badge with 1 to 3 drops.
+- Only while a plant is picked up: the floor shows as a grid of tiles, and every tile and surface shows what it offers. A tile: a warm tint by its light, plus 1 to 3 small suns and 1 to 3 small drops. A surface (shelf, ledge, sill): a small card with three suns and three drops, filled up to its level.
+- A spot that matches what the picked-up plant wants gets a white outline with a soft green fill (a card gets a green border).
 - The picked-up plant shows what it wants with the same badges, so a match is read at a glance. Never colour alone: rays and drops are counted shapes.
-- Nothing permanent clutters the room when no plant is picked up.
+- Nothing permanent clutters the room when no plant is picked up: no grid, no numbers.
+- Light on the floor comes from the sun patch drawn there: a tile mostly in the patch is high, partly in it medium, outside it low (medium right by the window). What she sees is the rule.
+- A tall plant's shadow cuts the sun patch in the sun's direction, and the tiles in it lose light.
+- Plants standing next to each other share humid air: a soft frost-blue mist and a few droplets around the group.
 
 ## Plants
 
@@ -87,7 +93,7 @@ The rooms are ours, drawn in this style:
 
 ## Controls and words
 
-- Minimal: below the room, the day ("Day 2 of 3"), the calendar of coming days as a strip of small badges, and the buttons "Next day" and "Reset level". Nothing else on screen.
+- Minimal: the room switcher above the room (with two rooms); below it, the day ("Day 2 of 3", with "1 move left today" under it when the level limits moves), the calendar of coming days as a strip of small badges, a short note, and the buttons "Next day" and "Reset level". Nothing else on screen.
 - Rounded cards in sand on white, the main button in oak with light text, tap targets at least 44 px.
 - Font: the phone's rounded system font (`ui-rounded, system-ui, sans-serif`); nothing loaded from the network.
 - Words are warm, short and kind, speaking to her as "you": "The calathea would like a shadier spot." Never "fail", "wrong", "dead" or "game over".

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantmania · look mock-up</title>
+<style>
+  :root {
+    --wall: #F6F3EE; --sand: #E3D3BC; --sand-d: #CDB894; --oak: #DDBB8C; --oak-d: #B98F5E;
+    --text: #3B342C; --white: #FBFAF7; --sun: #D9A441; --drop: #7FA9C4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EFE9E1; color: var(--text);
+         font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  header { max-width: 1260px; margin: 28px auto 8px; padding: 0 20px; }
+  header h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0; font-size: 14px; opacity: .75; max-width: 760px; line-height: 1.45; }
+  .frames { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; padding: 20px; }
+  figure { margin: 0; width: 390px; }
+  figcaption { font-size: 13px; font-weight: 600; opacity: .7; margin: 0 0 8px 6px; }
+  .phone { width: 390px; background: #FBF8F3; border-radius: 30px; overflow: hidden;
+           box-shadow: 0 10px 30px rgba(59,52,44,.12), 0 1px 3px rgba(59,52,44,.08); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px 0; }
+  .lvl { font-size: 13px; letter-spacing: .04em; opacity: .6; }
+  .lvl b { display: block; font-size: 19px; letter-spacing: 0; opacity: 1; color: var(--text); margin-top: 2px; }
+  .day { font-size: 15px; font-weight: 600; text-align: right; }
+  .moves { display: block; font-size: 12px; font-weight: 500; opacity: .75; margin-top: 3px; }
+  .moves i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--oak); margin-left: 3px; }
+  .moves i.used { background: none; border: 1.5px solid var(--sand-d); width: 5px; height: 5px; }
+  .rooms { display: flex; gap: 4px; margin: 12px 22px 0; background: #F1E8DA; border-radius: 14px; padding: 4px; }
+  .rooms div { flex: 1; text-align: center; padding: 9px 0; border-radius: 11px; font-size: 14px; font-weight: 600; opacity: .7; position: relative; }
+  .rooms .on { background: var(--white); opacity: 1; box-shadow: 0 1px 3px rgba(59,52,44,.12); }
+  .rooms b { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: #FBFAF7; border: 1.2px solid #E3D3BC; margin-left: 6px; vertical-align: -3px; }
+  svg.room { display: block; width: 390px; height: 350px; }
+  .cal { display: flex; gap: 8px; padding: 2px 22px 0; }
+  .cal div { flex: 1; height: 46px; border-radius: 14px; background: var(--white); border: 1px solid #EDE4D6;
+             display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 12px; }
+  .cal .now { background: var(--oak); border-color: var(--oak); color: var(--white); font-weight: 600; }
+  .cal .past { opacity: .55; }
+  .cal small { font-size: 10px; opacity: .8; margin-top: 2px; }
+  .note { margin: 12px 22px 0; padding: 12px 14px; background: #F3EADC; border-radius: 16px; font-size: 14.5px; line-height: 1.4; min-height: 64px; }
+  .note .wants { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 13px; }
+  .btns { display: flex; gap: 10px; padding: 14px 22px 22px; }
+  button { flex: 1; height: 50px; border-radius: 16px; font: inherit; font-size: 16px; font-weight: 600; border: 0; }
+  .pri { background: var(--oak); color: var(--white); box-shadow: inset 0 -3px 0 var(--oak-d); }
+  .sec { background: var(--white); color: var(--text); border: 1.5px solid #E6DCCB; }
+  .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway 3.4s ease-in-out infinite alternate; }
+  .sway.b { animation-duration: 2.8s; animation-delay: -1.2s; }
+  .sway.c { animation-duration: 3.9s; animation-delay: -2.1s; }
+  @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+  .lift { animation: bob 1.6s ease-in-out infinite alternate; }
+  @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+  @media (prefers-reduced-motion: reduce) { .sway, .lift { animation: none; } }
+  .palette { max-width: 1260px; margin: 0 auto 40px; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .palette span { font-size: 11px; display: flex; align-items: center; gap: 6px; background: #F7F2EA; padding: 4px 8px 4px 4px; border-radius: 10px; }
+  .palette i { width: 18px; height: 18px; border-radius: 6px; display: inline-block; border: 1px solid rgba(0,0,0,.06); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Plantmania: look mock-up</h1>
+  <p>Level 1, the Phase 1 placeholder room: a sunny window, a shady shelf, a bathroom ledge; a cactus, a fern and a calathea. Drawn as SVG in code, in the style and palette of <code>style.md</code>. Not the real rooms yet (Phase 3).</p>
+</header>
+<div class="frames" id="frames"></div>
+<div class="palette" id="palette"></div>
+
+<script>
+// ---------- palette (style.md) ----------
+const C = {
+  wall: '#F6F3EE', wallS: '#E9E2D8', cap: '#DCD3C6', white: '#FBFAF7', whiteS: '#E6E0D6', whiteM: '#EFEAE2',
+  sand: '#E3D3BC', sandS: '#CDB894', oak: '#DDBB8C', oakS: '#B98F5E', oakM: '#CCA673',
+  rattan: '#C9A46C', rattanS: '#A07E4A', grey: '#A9A6A1', black: '#2E2C29',
+  terra: '#C8775A', terraS: '#A65E45', leafL: '#8DB574', leaf: '#5A8A4F', leafD: '#355E3B', leafX: '#22392B',
+  sunPatch: '#FFE2A8', sky: '#CFE3F2', mount: '#8E9DB0', snow: '#FFFFFF', frost: '#E8F1F7',
+  text: '#3B342C', sunB: '#D9A441', dropB: '#7FA9C4', tile: '#EEF3F2', tileL: '#D5E1E2'
+};
+
+// ---------- isometric projection (2:1) ----------
+const S = 20, OX = 195, OY = 150, W = 9, D = 9, H = 7, T = 0.35;
+const P = (x, y, z = 0) => [OX + (x - y) * S, OY + (x + y) * S / 2 - z * S];
+const f = n => +n.toFixed(1);
+const pts = a => a.map(p => f(p[0]) + ',' + f(p[1])).join(' ');
+const poly = (a, fill, ex = '') => `<polygon points="${pts(a)}" fill="${fill}" ${ex}/>`;
+const ln = (a, b, stroke, w = 1, ex = '') => `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
+const RX = r => Math.SQRT2 * r * S;          // iso circle -> screen ellipse radii
+const floorCircle = (cx, cy, r, z = 0, n = 40) => Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2; return P(cx + r * Math.cos(t), cy + r * Math.sin(t), z); });
+const leftWallCircle = (y0, z0, r, n = 40) => Array.from({ length: n }, (_, i) => { const t = i / n * Math.PI * 2; return P(0.02, y0 + r * Math.cos(t), z0 + r * Math.sin(t)); });
+
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+// box: top face, +y face (front-left, mid tone), +x face (front-right, shade)
+function box(x, y, z, dx, dy, dz, top, front, side) {
+  return poly([P(x, y + dy, z), P(x + dx, y + dy, z), P(x + dx, y + dy, z + dz), P(x, y + dy, z + dz)], front) +
+         poly([P(x + dx, y, z), P(x + dx, y + dy, z), P(x + dx, y + dy, z + dz), P(x + dx, y, z + dz)], side) +
+         poly([P(x, y, z + dz), P(x + dx, y, z + dz), P(x + dx, y + dy, z + dz), P(x, y + dy, z + dz)], top);
+}
+
+// ---------- room ----------
+const sunDir = { dx: 1, dy: 0.3, dz: 0.85 };
+const hit = (y, z) => [z / sunDir.dz * sunDir.dx, y + z / sunDir.dz * sunDir.dy];
+const WIN = { y0: 2.2, y1: 6.2, z0: 0.3, z1: 6.2 };
+
+function room(id, opts) {
+  let s = '';
+  const floor = [P(0, 0), P(W, 0), P(W, D), P(0, D)];
+  s += `<defs>
+    <clipPath id="${id}floor"><polygon points="${pts(floor)}"/></clipPath>
+    <clipPath id="${id}win"><polygon points="${pts([P(0, WIN.y0, WIN.z0), P(0, WIN.y1, WIN.z0), P(0, WIN.y1, WIN.z1), P(0, WIN.y0, WIN.z1)])}"/></clipPath>
+    <linearGradient id="${id}sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD8EC"/><stop offset=".7" stop-color="#E4EEF6"/><stop offset="1" stop-color="#F3F6F9"/></linearGradient>
+    <linearGradient id="${id}shaft" gradientUnits="userSpaceOnUse" x1="${f(P(0, 4, 6)[0])}" y1="${f(P(0, 4, 6)[1])}" x2="${f(P(7, 6, 0)[0])}" y2="${f(P(7, 6, 0)[1])}"><stop offset="0" stop-color="#FFF1D2" stop-opacity=".38"/><stop offset="1" stop-color="#FFF1D2" stop-opacity="0"/></linearGradient>
+    <radialGradient id="${id}glowW"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}lampG"><stop offset="0" stop-color="#FFE6B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE6B0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="${id}warm" cx=".5" cy=".55" r=".7"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".22"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="${id}droop" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E8A55"/><stop offset=".6" stop-color="#7F9459"/><stop offset="1" stop-color="#C2B66E"/></linearGradient>
+    <filter id="${id}soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="${id}blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>`;
+
+  // slab under floor
+  s += poly([P(-T, D, 0), P(W, D, 0), P(W, D, -0.45), P(-T, D, -0.45)], C.oakM);
+  s += poly([P(W, -T, 0), P(W, D, 0), P(W, D, -0.45), P(W, -T, -0.45)], C.oakS);
+  // walls
+  s += poly([P(0, 0, 0), P(0, D, 0), P(0, D, H), P(0, 0, H)], C.wallS);
+  s += poly([P(0, 0, 0), P(W, 0, 0), P(W, 0, H), P(0, 0, H)], C.wall);
+  // corner occlusion
+  s += poly([P(0, 0, 0), P(0, 0.5, 0), P(0, 0.5, H), P(0, 0, H)], '#000', 'opacity=".035"');
+  s += poly([P(0, 0, 0), P(0.5, 0, 0), P(0.5, 0, H), P(0, 0, H)], '#000', 'opacity=".03"');
+  // wall caps and cut ends
+  s += poly([P(-T, -T, H), P(-T, D, H), P(0, D, H), P(0, 0, H), P(W, 0, H), P(W, -T, H)], C.cap);
+  s += poly([P(0, D, 0), P(-T, D, 0), P(-T, D, H), P(0, D, H)], '#D8CFC2');
+  s += poly([P(W, 0, 0), P(W, -T, 0), P(W, -T, H), P(W, 0, H)], '#CFC6B8');
+
+  // window (left wall): sky, mountains, firs, snowy balcony
+  let w = `<rect x="0" y="0" width="390" height="350" fill="url(#${id}sky)"/>`;
+  const L = (y, z) => P(0, y, z);
+  const far = [[2.0, 2.6], [2.6, 3.5], [3.1, 3.1], [3.8, 4.3], [4.5, 3.3], [5.0, 3.8], [5.7, 3.0], [6.4, 3.4]];
+  w += poly([L(2.0, 0), ...far.map(p => L(...p)), L(6.4, 0)], '#B5C0CE');
+  for (const [y, z] of [[2.6, 3.5], [3.8, 4.3], [5.0, 3.8]]) w += poly([L(y - 0.32, z - 0.42), L(y, z), L(y + 0.3, z - 0.38), L(y + 0.12, z - 0.3), L(y - 0.05, z - 0.36)], C.snow, 'opacity=".95"');
+  const near = [[2.0, 2.1], [2.7, 2.9], [3.4, 2.3], [4.3, 3.2], [5.1, 2.4], [5.8, 2.7], [6.4, 2.3]];
+  w += poly([L(2.0, 0), ...near.map(p => L(...p)), L(6.4, 0)], C.mount);
+  for (const [y, z] of [[2.7, 2.9], [4.3, 3.2], [5.8, 2.7]]) w += poly([L(y - 0.28, z - 0.34), L(y, z), L(y + 0.26, z - 0.32), L(y + 0.1, z - 0.26)], C.snow, 'opacity=".9"');
+  for (let y = 2.1; y < 6.3; y += 0.22) { const h = 0.35 + rnd() * 0.3, b = 1.35 + rnd() * 0.2; w += poly([L(y - 0.1, b), L(y, b + h), L(y + 0.1, b)], '#4A6658'); }
+  w += poly([L(2.0, 0), L(6.4, 0), L(6.4, 1.45), L(2.0, 1.45)], '#F1F4F7');
+  w += ln(L(2.0, 1.15), L(6.4, 1.15), '#9AA7B5', 1.2);
+  for (let y = 2.3; y < 6.3; y += 0.5) w += ln(L(y, 0.3), L(y, 1.15), '#B4BFCA', 0.8);
+  s += `<g clip-path="url(#${id}win)">${w}</g>`;
+  // frame and mullion
+  s += `<polygon points="${pts([P(0, WIN.y0, WIN.z0), P(0, WIN.y1, WIN.z0), P(0, WIN.y1, WIN.z1), P(0, WIN.y0, WIN.z1)])}" fill="none" stroke="${C.white}" stroke-width="3.2"/>`;
+  s += ln(P(0, 4.2, WIN.z0), P(0, 4.2, WIN.z1), C.white, 2.6);
+  // wreath on left wall
+  const wr = leftWallCircle(7.6, 4.3, 0.55);
+  s += `<polygon points="${pts(wr)}" fill="none" stroke="${C.rattan}" stroke-width="3"/>`;
+  wr.forEach((p, i) => { if (i % 5 === 0) s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${i % 10 ? 1.6 : 2.1}" fill="${i % 10 ? C.sand : C.terra}"/>`; });
+  // arch print on right wall
+  const R = (x, z) => P(x, 0, z);
+  s += poly([R(1.1, 3.3), R(2.9, 3.3), R(2.9, 5.5), R(1.1, 5.5)], C.oak);
+  s += poly([R(1.2, 3.4), R(2.8, 3.4), R(2.8, 5.4), R(1.2, 5.4)], '#F2E8DA');
+  for (const [r, col] of [[0.62, C.terra], [0.44, '#E7C9A8'], [0.24, C.sandS]]) {
+    const a = [R(2.0 - r, 3.6)]; for (let i = 0; i <= 16; i++) { const t = Math.PI - i / 16 * Math.PI; a.push(R(2.0 + r * Math.cos(t), 4.25 + r * Math.sin(t))); } a.push(R(2.0 + r, 3.6));
+    s += poly(a, col);
+  }
+  // baseboards
+  s += poly([P(0, 0, 0), P(0, D, 0), P(0, D, 0.22), P(0, 0, 0.22)], C.white);
+  s += poly([P(0, 0, 0), P(W, 0, 0), P(W, 0, 0.22), P(0, 0, 0.22)], C.white);
+
+  // floor: oak planks
+  let fl = poly(floor, C.oak);
+  for (let y = 0.75; y < D; y += 0.75) fl += ln(P(0, y), P(W, y), '#CDA874', 0.7);
+  let row = 0; for (let y = 0; y < D; y += 0.75, row++) for (let x = (row * 1.7) % 3; x < W; x += 3) if (x > 0.2) fl += ln(P(x, y), P(x, y + 0.75), '#CDA874', 0.7);
+  fl += poly([P(0, 0), P(W, 0), P(W, 0.45), P(0.45, 0.45), P(0.45, D), P(0, D)], '#000', 'opacity=".05"');
+  s += `<g clip-path="url(#${id}floor)">${fl}`;
+  // sun patch with mullion shadow
+  const patch = [hit(WIN.y0, WIN.z0), hit(WIN.y1, WIN.z0), hit(WIN.y1, WIN.z1), hit(WIN.y0, WIN.z1)].map(([x, y]) => P(x, y));
+  s += poly(patch, C.sunPatch, `opacity="${opts.patchOpacity ?? 0.6}" filter="url(#${id}soft)"`);
+  s += poly([hit(4.1, WIN.z0), hit(4.3, WIN.z0), hit(4.3, WIN.z1), hit(4.1, WIN.z1)].map(([x, y]) => P(x, y)), C.oak, 'opacity=".75"');
+  if (opts.shade) { s += `<clipPath id="${id}patch"><polygon points="${pts(patch)}"/></clipPath><g clip-path="url(#${id}patch)">`; for (const sh of opts.shade) s += poly(shadowPoly(sh).map(([x, y]) => P(x, y)), C.oak, `opacity=".85" filter="url(#${id}soft)"`); s += '</g>'; }
+  s += `</g>`;
+  // rug
+  s += poly(floorCircle(2.5, 4.6, 1.75), '#D7C097');
+  for (const r of [1.45, 1.1, 0.75]) s += `<polygon points="${pts(floorCircle(2.5, 4.6, r))}" fill="none" stroke="${C.rattan}" stroke-width=".9" opacity=".7"/>`;
+  s += poly(floorCircle(2.5, 4.6, 1.75), C.sunPatch, 'opacity=".35"');
+  // curtains (sheer), rod
+  const curtain = (y0, y1) => {
+    let c = poly([P(0.15, y0, 0.08), P(0.15, y1, 0.08), P(0.15, y1, 6.6), P(0.15, y0, 6.6)], '#EADDC9', 'opacity=".62"');
+    for (let y = y0 + 0.18; y < y1; y += 0.24) c += ln(P(0.15, y, 0.1), P(0.15, y, 6.58), (Math.round(y * 10) % 2) ? '#D9C6A8' : '#FFF8EC', 1.1, 'opacity=".7"');
+    return c;
+  };
+  s += curtain(1.65, 2.75) + curtain(5.65, 6.85);
+  s += ln(P(0.2, 1.4, 6.72), P(0.2, 7.1, 6.72), C.black, 1.6);
+
+  // shelf (pole shelf, white) on right wall
+  const sx0 = 3.8, sx1 = 6.0, dp = 1.3;
+  for (const z of [0.9, 3.2, 6.0]) {
+    s += poly([R(sx0, z - 0.14), R(sx1, z - 0.14), R(sx1 + 0.25, z - 0.7), R(sx0 + 0.25, z - 0.7)], '#000', 'opacity=".045"');
+    s += box(sx0, 0, z - 0.14, sx1 - sx0, dp, 0.14, C.white, C.whiteS, C.whiteM);
+  }
+  // shelf items: basket + books bottom; books + dried flowers top
+  s += box(4.0, 0.15, 0.9, 1.0, 0.85, 0.65, C.rattan, C.rattan, C.rattanS);
+  for (let i = 0; i < 4; i++) s += ln(P(4.0, 1.0, 0.98 + i * 0.15), P(5.0, 1.0, 0.98 + i * 0.15), C.rattanS, 0.7, 'opacity=".7"');
+  [[5.15, C.terra, 0.9], [5.33, C.sand, 1.05], [5.5, '#8FA58A', 0.85], [5.66, C.grey, 1.0]].forEach(([x, col, h]) => s += box(x, 0.2, 0.9, 0.15, 0.8, h, '#F3EEE6', col, col));
+  [[4.0, C.sandS, 0.8], [4.17, '#E9E2D8', 0.95], [4.34, C.terra, 0.75]].forEach(([x, col, h]) => s += box(x, 0.25, 6.0, 0.15, 0.75, h, '#F3EEE6', col, col));
+  s += box(5.2, 0.4, 6.0, 0.4, 0.4, 0.45, '#B4684D', C.terra, C.terraS);
+  for (let i = 0; i < 7; i++) { const a = -1.2 + i * 0.4, b = P(5.4, 0.6, 6.45); s += ln(b, [b[0] + Math.sin(a) * 14, b[1] - Math.cos(a) * 16], C.sandS, 1); s += `<circle cx="${f(b[0] + Math.sin(a) * 14)}" cy="${f(b[1] - Math.cos(a) * 16)}" r="2" fill="${i % 2 ? C.sand : '#E7C9A8'}"/>`; }
+  // poles (front)
+  for (const x of [sx0, sx1]) { s += ln(P(x, dp, 0), P(x, dp, H), C.white, 3.2); s += ln(P(x, dp, 0), P(x, dp, H), C.whiteS, 1, 'transform="translate(1.2,0)"'); }
+
+  // bathroom ledge: tiles, oak ledge, folded towel
+  let tiles = poly([R(6.35, 1.5), R(8.85, 1.5), R(8.85, 4.3), R(6.35, 4.3)], C.tile);
+  for (let x = 6.35; x <= 8.86; x += 0.42) tiles += ln(R(x, 1.5), R(x, 4.3), C.tileL, 0.7);
+  for (let z = 1.5; z <= 4.31; z += 0.42) tiles += ln(R(6.35, z), R(8.85, z), C.tileL, 0.7);
+  s += tiles;
+  s += poly([R(6.6, 2.16), R(8.6, 2.16), R(8.85, 1.7), R(6.85, 1.7)], '#000', 'opacity=".05"');
+  s += box(6.6, 0, 2.16, 2.0, 0.85, 0.14, C.oak, C.oakM, C.oakS);
+  s += box(8.0, 0.1, 2.3, 0.5, 0.6, 0.14, C.sand, C.sandS, '#BFA884') + box(8.02, 0.12, 2.44, 0.46, 0.56, 0.13, '#EFE4D2', C.sand, C.sandS);
+  s += box(6.75, 0.12, 2.3, 0.18, 0.18, 0.42, '#F7FBFC', '#DCE8EC', '#C9D9DF');
+
+  // pouf (knitted, sand)
+  {
+    const b = P(6.3, 6.6, 0), t = P(6.3, 6.6, 0.7), rx = RX(0.75), ry = rx / 2;
+    s += `<ellipse cx="${f(b[0])}" cy="${f(b[1] + 2)}" rx="${f(rx + 3)}" ry="${f(ry + 2)}" fill="${C.text}" opacity=".12" filter="url(#${id}blur3)"/>`;
+    s += `<path d="M${f(b[0] - rx)},${f(t[1])} L${f(b[0] - rx)},${f(b[1])} A${f(rx)},${f(ry)} 0 0 0 ${f(b[0] + rx)},${f(b[1])} L${f(b[0] + rx)},${f(t[1])} Z" fill="${C.sandS}"/>`;
+    for (let i = -3; i <= 3; i++) s += `<path d="M${f(b[0] + i * rx / 4)},${f(t[1] + ry * Math.sqrt(1 - (i / 4) ** 2))} l0,${f(b[1] - t[1])}" stroke="#BCA67F" stroke-width="1.4"/>`;
+    s += `<ellipse cx="${f(t[0])}" cy="${f(t[1])}" rx="${f(rx)}" ry="${f(ry)}" fill="${C.sand}"/>`;
+    s += `<ellipse cx="${f(t[0] - 4)}" cy="${f(t[1] - 1)}" rx="${f(rx * 0.55)}" ry="${f(ry * 0.5)}" fill="#F0E4D1" opacity=".8"/>`;
+  }
+  // light shaft
+  s += poly([P(0, WIN.y0 + 0.2, WIN.z1 - 0.2), P(0, WIN.y1 - 0.2, WIN.z1 - 0.2), P(...hit(WIN.y1, 0.3), 0), P(...hit(WIN.y1, WIN.z1), 0), P(...hit(WIN.y0, WIN.z1), 0)], `url(#${id}shaft)`);
+  for (let i = 0; i < 9; i++) { const p = P(1 + rnd() * 4, 3 + rnd() * 3, 1 + rnd() * 4); s += `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(0.6 + rnd() * 0.7)}" fill="#FFF6E0" opacity="${f(0.5 + rnd() * 0.4)}"/>`; }
+  return s;
+}
+
+function lamp(id) {
+  const c = P(4.6, 4.6, 0);
+  let s = ln([c[0], 0], [c[0], 118], C.black, 1);
+  s += `<ellipse cx="${f(c[0])}" cy="${f(150)}" rx="38" ry="22" fill="url(#${id}lampG)"/>`;
+  const bands = [[0.25, 0.3], [0.48, 0.5], [0.6, 0.64], [0.62, 0.66], [0.55, 0.58], [0.38, 0.42]];
+  let y = 142;
+  for (let i = 0; i < bands.length; i++) {
+    const rx = RX(bands[i][0]) * 0.75, ry = rx * 0.32, yt = y - 4.6;
+    s += `<path d="M${f(c[0] - rx)},${f(yt)} L${f(c[0] - rx)},${f(y)} A${f(rx)},${f(ry)} 0 0 0 ${f(c[0] + rx)},${f(y)} L${f(c[0] + rx)},${f(yt)} Z" fill="${C.oak}" stroke="${C.oakS}" stroke-width=".6"/>`;
+    s += `<path d="M${f(c[0] + rx * 0.2)},${f(yt)} L${f(c[0] + rx * 0.2)},${f(y + ry * 0.98)} A${f(rx)},${f(ry)} 0 0 0 ${f(c[0] + rx)},${f(y)} L${f(c[0] + rx)},${f(yt)} Z" fill="${C.oakS}" opacity=".35"/>`;
+    y = yt;
+  }
+  s += `<ellipse cx="${f(c[0])}" cy="${f(y)}" rx="4" ry="1.5" fill="${C.oakS}"/>`;
+  return s;
+}
+
+// ---------- pots ----------
+function terracottaPot() {
+  const h = 20, wt = 26, wb = 18;
+  return poly([[-wb / 2, 0], [0, 0], [0, -h], [-wt / 2, -h]], C.terra) + poly([[0, 0], [wb / 2, 0], [wt / 2, -h], [0, -h]], C.terraS) +
+    `<rect x="${-wt / 2 - 2}" y="${-h - 5}" width="${wt + 4}" height="6" rx="1.6" fill="#D4896B"/><rect x="0" y="${-h - 5}" width="${wt / 2 + 2}" height="6" rx="1.6" fill="#B4684D" opacity=".75"/>` +
+    `<ellipse cx="0" cy="${-h - 5}" rx="${wt / 2}" ry="2.6" fill="#5E4230"/>`;
+}
+function whitePot() {
+  const h = 19, wt = 27, wb = 21;
+  return `<path d="M${-wb / 2},0 Q${-wt / 2 - 1},${-h * 0.5} ${-wt / 2},${-h} L0,${-h} L0,0 Z" fill="${C.white}"/>` +
+    `<path d="M${wb / 2},0 Q${wt / 2 + 1},${-h * 0.5} ${wt / 2},${-h} L0,${-h} L0,0 Z" fill="${C.whiteS}"/>` +
+    `<ellipse cx="0" cy="${-h}" rx="${wt / 2}" ry="3" fill="#5E4230"/><path d="M${-wt / 2},${-h} A${wt / 2},3 0 0 0 ${wt / 2},${-h}" fill="none" stroke="${C.white}" stroke-width="1.6"/>` +
+    `<path d="M${-wb / 2 + 1},-5 Q0,-3 ${wb / 2 - 1},-5" fill="none" stroke="${C.sandS}" stroke-width="1"/>`;
+}
+function basketPot() {
+  const h = 19, wt = 28, wb = 22;
+  let s = poly([[-wb / 2, 0], [0, 0], [0, -h], [-wt / 2, -h]], C.rattan) + poly([[0, 0], [wb / 2, 0], [wt / 2, -h], [0, -h]], C.rattanS);
+  for (let y = -3; y > -h; y -= 3.2) { const k = 1 + (-y / h) * ((wt - wb) / wb); s += `<line x1="${f(-wb / 2 * k)}" y1="${f(y)}" x2="${f(wb / 2 * k)}" y2="${f(y)}" stroke="#8E6E3E" stroke-width=".7" opacity=".55"/>`; }
+  for (let y = -1.5, r = 0; y > -h; y -= 3.2, r++) for (let x = -wb / 2 + (r % 2) * 2.5; x < wb / 2; x += 5) s += `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x)}" y2="${f(y - 1.6)}" stroke="#E2C894" stroke-width="1" opacity=".7"/>`;
+  return s + `<rect x="${-wt / 2 - 1}" y="${-h - 3}" width="${wt + 2}" height="4" rx="2" fill="#D6B67F"/><ellipse cx="0" cy="${-h - 3}" rx="${wt / 2 - 1}" ry="2.4" fill="#5E4230"/>`;
+}
+
+// ---------- plants ----------
+function cactus(happy) {
+  const m = happy ? C.leaf : '#7E9A58', l = happy ? '#7FA86A' : '#A3B878', d = happy ? C.leafD : '#5E7442';
+  let s = `<g transform="rotate(${happy ? 0 : -7})">`;
+  const col = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${m}"/><rect x="${x + 1}" y="${y + 1.5}" width="${w * 0.38}" height="${h - 3}" rx="${w * 0.19}" fill="${l}" opacity=".85"/>`;
+  s += col(-15, -33, 7, 16) + `<rect x="-15" y="-22" width="10" height="6" rx="3" fill="${m}"/>`;
+  s += col(8, -38, 6.5, 14) + `<rect x="5" y="-29" width="9" height="5.5" rx="2.75" fill="${m}"/>`;
+  s += col(-7, -46, 14, 46);
+  for (const x of [-2.4, 2.4]) s += `<line x1="${x}" y1="-43" x2="${x}" y2="-2" stroke="${d}" stroke-width="1" opacity=".55"/>`;
+  for (let y = -42; y < -4; y += 5) for (const x of [-4.8, 0, 4.8]) s += `<circle cx="${x}" cy="${y + (x ? 2.5 : 0)}" r=".75" fill="#F5F0E1"/>`;
+  if (happy) s += `<circle cx="0" cy="-47" r="2.4" fill="#E8A3A0"/><circle cx="-1.6" cy="-48" r="1.4" fill="#F2C4C0"/>`;
+  return s + '</g>';
+}
+function fern(happy) {
+  seed = 11;
+  const fronds = [
+    { a: -100, L: 30, c: C.leafD }, { a: -80, L: 30, c: C.leafD }, { a: -125, L: 35, c: C.leaf }, { a: -56, L: 35, c: C.leaf },
+    { a: -150, L: 37, c: '#7FA86A' }, { a: -32, L: 37, c: '#7FA86A' }, { a: -112, L: 27, c: C.leafL }, { a: -68, L: 27, c: C.leafL }];
+  let s = '';
+  for (const fr of fronds) {
+    const a = fr.a * Math.PI / 180, L = fr.L, dr = happy ? 0 : 1;
+    const P0 = [0, 0], Cc = [Math.cos(a) * L * 0.45, Math.sin(a) * L - 6 + dr * 8], E = [Math.cos(a) * L * 1.1, Math.sin(a) * L * 0.72 + 6 + dr * 12];
+    const B = t => [(1 - t) ** 2 * P0[0] + 2 * (1 - t) * t * Cc[0] + t * t * E[0], (1 - t) ** 2 * P0[1] + 2 * (1 - t) * t * Cc[1] + t * t * E[1]];
+    const Bd = t => [2 * (1 - t) * (Cc[0] - P0[0]) + 2 * t * (E[0] - Cc[0]), 2 * (1 - t) * (Cc[1] - P0[1]) + 2 * t * (E[1] - Cc[1])];
+    s += `<path d="M0,0 Q${f(Cc[0])},${f(Cc[1])} ${f(E[0])},${f(E[1])}" fill="none" stroke="#4E7A44" stroke-width="1"/>`;
+    for (let t = 0.12; t < 0.97; t += 0.07) {
+      const p = B(t), d = Bd(t), th = Math.atan2(d[1], d[0]);
+      for (const sg of [1, -1]) {
+        const ang = th + sg * 1.15, l = 6.2 * (1 - 0.72 * t) + 1;
+        const cx = p[0] + Math.cos(ang) * l * 0.5, cy = p[1] + Math.sin(ang) * l * 0.5;
+        s += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(l / 2)}" ry="${f(1.55 * (1 - 0.45 * t) + 0.35)}" transform="rotate(${f(ang * 180 / Math.PI)} ${f(cx)} ${f(cy)})" fill="${fr.c}"/>`;
+      }
+    }
+  }
+  return s;
+}
+function calathea(id, happy, mites) {
+  const leaves = [{ a: -96, L: 25, sl: 16 }, { a: -118, L: 23, sl: 14 }, { a: -74, L: 23, sl: 14 }, { a: -140, L: 21, sl: 11 }, { a: -44, L: 21, sl: 11 }, { a: -106, L: 18, sl: 8 }, { a: -82, L: 19, sl: 8 }];
+  let s = '', tips = [];
+  for (const lf of leaves) {
+    const side = lf.a < -90 ? -1 : 1;
+    const as = (lf.a + (happy ? 0 : side * 16)) * Math.PI / 180;
+    const ab = lf.a + (happy ? 0 : side * 42);
+    const se = [Math.cos(as) * lf.sl, Math.sin(as) * lf.sl];
+    const w = lf.L * 0.44, L = lf.L;
+    s += `<path d="M0,0 Q${f(se[0] * 0.4)},${f(se[1] * 0.7)} ${f(se[0])},${f(se[1])}" stroke="#6F7F4E" stroke-width="1.4" fill="none"/>`;
+    let blade = `<path d="M0,0 Q${f(L * 0.35)},${f(-w * 0.78)} ${L},0 Q${f(L * 0.35)},${f(w * 0.78)} 0,0 Z" fill="${happy ? '#55834F' : `url(#${id}droop)`}" stroke="${happy ? '#9CC07F' : '#B7B979'}" stroke-width=".7"/>`;
+    blade += `<line x1="1" y1="0" x2="${L - 2}" y2="0" stroke="#2F5236" stroke-width=".8"/>`;
+    for (let i = 0; i < 4; i++) { const x = L * (0.18 + 0.18 * i), big = i % 2 === 0; for (const sg of [1, -1]) blade += `<ellipse cx="${f(x)}" cy="${f(sg * w * 0.2)}" rx="${big ? 2.6 : 1.7}" ry="${big ? 1.6 : 1.1}" fill="#2F5236" opacity="${happy ? .9 : .6}"/>`; }
+    blade += `<path d="M2,${f(w * 0.08)} Q${f(L * 0.4)},${f(w * 0.5)} ${L - 2},0.6" fill="none" stroke="#6E3A4E" stroke-width=".8" opacity=".55"/>`;
+    s += `<g transform="translate(${f(se[0])},${f(se[1])}) rotate(${f(ab)})">${blade}</g>`;
+    const ar = ab * Math.PI / 180; tips.push([se[0] + Math.cos(ar) * L * 0.85, se[1] + Math.sin(ar) * L * 0.85]);
+  }
+  if (mites >= 1) {
+    const pairs = mites === 1 ? [[0, 1], [0, 2], [3, 5], [6, 4]] : [[0, 1], [0, 2], [3, 5], [6, 4], [1, 3], [2, 4], [5, 6], [1, 6], [2, 5]];
+    for (const [i, j] of pairs) { const a = tips[i], b = tips[j]; s += `<path d="M${f(a[0])},${f(a[1])} Q${f((a[0] + b[0]) / 2)},${f((a[1] + b[1]) / 2 + 3)} ${f(b[0])},${f(b[1])}" fill="none" stroke="#FFFFFF" stroke-width="${mites === 1 ? .55 : .8}" opacity=".9"/>`; }
+    seed = 5; for (let i = 0; i < (mites === 1 ? 10 : 30); i++) { const t = tips[i % tips.length]; s += `<circle cx="${f(t[0] * (0.4 + rnd() * 0.55))}" cy="${f(t[1] * (0.4 + rnd() * 0.55))}" r=".75" fill="#F6F2E4"/>`; }
+  }
+  return s;
+}
+
+// ---------- badges ----------
+function badge(x, y, kind) {
+  let s = `<g transform="translate(${f(x)},${f(y)})"><circle r="9.5" fill="${C.white}" stroke="#E3D3BC" stroke-width="1.2"/>`;
+  if (kind === 'happy') s += `<path d="M0,5 L0,-1" stroke="${C.leaf}" stroke-width="1.4" stroke-linecap="round"/><path d="M0,-1 Q-5.5,-3 -4,-6.5 Q0,-6 0,-1 Z M0,0.5 Q5.5,-1.5 4.5,-5 Q0.5,-4.5 0,0.5 Z" fill="${C.leaf}"/>`;
+  if (kind === 'droop') s += `<path d="M-3,-5 Q2,-6 2.5,1" stroke="#9A8A52" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M2.5,0 Q-1.5,2.5 0.5,6.5 Q5.5,4 2.5,0 Z" fill="#B59A5A"/>`;
+  if (kind === 'mealy') s += `<circle cx="-2.6" cy="1.4" r="3" fill="#FFFFFF" stroke="#A39A88" stroke-width="1"/><circle cx="2.6" cy="1.4" r="3" fill="#FFFFFF" stroke="#A39A88" stroke-width="1"/><circle cx="0" cy="-2.6" r="3" fill="#FFFFFF" stroke="#A39A88" stroke-width="1"/>`;
+  if (kind === 'mite') { s += `<ellipse cx="0" cy="0.5" rx="2.9" ry="3.6" fill="${C.terraS}"/><circle cx="0" cy="-3.6" r="1.7" fill="${C.terraS}"/>`; for (const sg of [1, -1]) for (const dy of [-1.5, 0.8, 3]) s += `<line x1="${sg * 2.4}" y1="${dy}" x2="${sg * 5.6}" y2="${dy + (dy - 0.8) * 0.6}" stroke="${C.terraS}" stroke-width="1" stroke-linecap="round"/>`; }
+  return s + '</g>';
+}
+const sunIcon = (x, y, on) => { let s = `<circle cx="${x}" cy="${y}" r="2.6" fill="${on ? C.sunB : 'none'}" stroke="${on ? C.sunB : '#CDB894'}" stroke-width="1"/>`; if (on) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; s += `<line x1="${f(x + Math.cos(a) * 3.8)}" y1="${f(y + Math.sin(a) * 3.8)}" x2="${f(x + Math.cos(a) * 5)}" y2="${f(y + Math.sin(a) * 5)}" stroke="${C.sunB}" stroke-width=".9" stroke-linecap="round"/>`; } return s; };
+const dropIcon = (x, y, on) => `<path d="M${x},${y - 4.2} Q${x + 3.4},${y} ${x + 3},${y + 1.3} A3,3 0 0 1 ${x - 3},${y + 1.3} Q${x - 3.4},${y} ${x},${y - 4.2} Z" fill="${on ? C.dropB : 'none'}" stroke="${on ? C.dropB : '#CDB894'}" stroke-width="1"/>`;
+function needs(light, hum, x = 0, y = 0) {
+  let s = `<g transform="translate(${f(x)},${f(y)})"><rect x="-25" y="-15" width="50" height="30" rx="10" fill="${C.white}" stroke="#E3D3BC" stroke-width="1.2"/>`;
+  for (let i = 0; i < 3; i++) s += sunIcon(-12 + i * 12, -6.5, i < light);
+  for (let i = 0; i < 3; i++) s += dropIcon(-12 + i * 12, 7, i < hum);
+  return s + '</g>';
+}
+
+// ---------- monstera, mealybugs ----------
+function monsteraLeaf(L, w, col, rib) {
+  const top = [], bot = [];
+  for (let i = 0; i <= 20; i++) {
+    const t = i / 20, hw = w / 2 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.75) + (t < 0.08 ? w * 0.12 : 0);
+    for (const [arr, sg] of [[top, -1], [bot, 1]]) {
+      const notch = [0.3, 0.5, 0.7].some(n => Math.abs(t - n) < 0.026);
+      arr.push([t * L, sg * (notch ? hw * 0.32 : hw)]);
+    }
+  }
+  const outline = [...top, ...bot.reverse()];
+  return poly(outline, col) + `<line x1="0" y1="0" x2="${f(L * 0.95)}" y2="0" stroke="${rib}" stroke-width="1"/>` +
+    [0.3, 0.5, 0.7].map(n => `<ellipse cx="${f(n * L + L * 0.1)}" cy="${f(w * 0.2)}" rx="1.6" ry="1" fill="${C.white}" opacity=".0"/>`).join('');
+}
+function monstera() {
+  const leaves = [
+    { e: [-6, -84], a: -112, L: 30, w: 24, c: C.leafD }, { e: [18, -72], a: -28, L: 32, w: 26, c: C.leafD },
+    { e: [-20, -64], a: 196, L: 32, w: 26, c: C.leaf }, { e: [24, -50], a: 12, L: 30, w: 24, c: C.leaf },
+    { e: [-24, -42], a: 168, L: 28, w: 22, c: '#6E9F5C' }, { e: [4, -58], a: -62, L: 28, w: 22, c: '#6E9F5C' }];
+  let s = '';
+  for (const lf of leaves) {
+    s += `<path d="M0,0 Q${f(lf.e[0] * 0.2)},${f(lf.e[1] * 0.6)} ${lf.e[0]},${lf.e[1]}" stroke="#4E7A44" stroke-width="1.8" fill="none"/>`;
+    s += `<g transform="translate(${lf.e[0]},${lf.e[1]}) rotate(${lf.a})">${monsteraLeaf(lf.L, lf.w, lf.c, '#8DB574')}</g>`;
+  }
+  return s;
+}
+function mealybugs(n) { seed = 13; let s = ''; for (let i = 0; i < n; i++) { const x = -16 + rnd() * 32, y = -26 + rnd() * 20; s += `<circle cx="${f(x)}" cy="${f(y)}" r="2" fill="#FFFFFF" stroke="#D9D2C3" stroke-width=".6"/><circle cx="${f(x + 1.4)}" cy="${f(y + .6)}" r="1.3" fill="#FFFFFF" stroke="#D9D2C3" stroke-width=".5"/>`; } return s; }
+
+// ---------- spots: floor tiles plus surfaces ----------
+const TS = 1.8, NT = 5;
+const PATCH_F = [hit(WIN.y0, WIN.z0), hit(WIN.y1, WIN.z0), hit(WIN.y1, WIN.z1), hit(WIN.y0, WIN.z1)];
+const inPoly = ([x, y], poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+function shadowPoly(sh) { return [[sh.x, sh.y - sh.half], [sh.x, sh.y + sh.half], [sh.x + sh.len, sh.y + sh.half + 0.3 * sh.len], [sh.x + sh.len, sh.y - sh.half + 0.3 * sh.len]]; }
+const BLOCKED = new Set(['t3_3']);
+const SPOTS = {
+  shelf: { x: 4.9, y: 0.65, z: 3.2, k: 0.85, light: 1, hum: 2 },
+  ledge: { x: 7.4, y: 0.42, z: 2.3, k: 0.88, light: 1, hum: 3 },
+};
+for (let i = 0; i < NT; i++) for (let j = 0; j < NT; j++) SPOTS[`t${i}_${j}`] = { tile: [i, j], x: (i + 0.5) * TS, y: (j + 0.5) * TS, z: 0, k: 1 };
+const spotP = sp => P(sp.x, sp.y, sp.z);
+function spotInfo(key, cfg) {
+  const sp = SPOTS[key];
+  if (!sp.tile) return { light: sp.light, hum: sp.hum };
+  const shades = (cfg.shade || []).map(shadowPoly);
+  let lit = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = [sp.x + a * 0.55, sp.y + b * 0.55]; if (inPoly(q, PATCH_F) && !shades.some(sh => inPoly(q, sh))) lit++; }
+  const fr = lit / 9, light = fr >= 0.5 ? 3 : fr >= 0.2 ? 2 : sp.x < 2.2 ? 2 : 1;
+  const [i, j] = sp.tile, occupied = new Set(cfg.plants.filter(p => !p.lifted).map(p => p.spot));
+  const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => occupied.has(`t${i + a}_${j + b}`)).length;
+  return { light, hum: Math.min(3, (i === 4 && j === 0 ? 2 : 1) + nb) };
+}
+const fits = (info, want) => info.light === want.light && info.hum === want.hum;
+function miniGlyphs(x, y, info) {
+  let s = '';
+  for (let i = 0; i < info.light; i++) s += `<circle cx="${f(x + (i - (info.light - 1) / 2) * 6)}" cy="${f(y - 3.5)}" r="2.1" fill="${C.sunB}" stroke="#FFF7E6" stroke-width=".8"/>`;
+  for (let i = 0; i < info.hum; i++) { const cx = x + (i - (info.hum - 1) / 2) * 6, cy = y + 4.5; s += `<path d="M${f(cx)},${f(cy - 3)} Q${f(cx + 2.4)},${f(cy)} ${f(cx + 2.1)},${f(cy + 0.9)} A2.1,2.1 0 0 1 ${f(cx - 2.1)},${f(cy + 0.9)} Q${f(cx - 2.4)},${f(cy)} ${f(cx)},${f(cy - 3)} Z" fill="${C.dropB}" stroke="#F4F9FC" stroke-width=".7"/>`; }
+  return s;
+}
+function tileOverlay(id, cfg) {
+  const want = cfg.wants, occ = new Set(cfg.plants.filter(p => !p.lifted).map(p => p.spot));
+  let s = '';
+  for (const [key, sp] of Object.entries(SPOTS)) {
+    if (!sp.tile || BLOCKED.has(key)) continue;
+    const [i, j] = sp.tile, e = 0.07, info = spotInfo(key, cfg);
+    const d = [P(i * TS + e, j * TS + e), P((i + 1) * TS - e, j * TS + e), P((i + 1) * TS - e, (j + 1) * TS - e), P(i * TS + e, (j + 1) * TS - e)];
+    const fit = fits(info, want);
+    s += poly(d, '#FFD98A', `opacity="${[0, .12, .28, .5][info.light]}"`);
+    s += `<polygon points="${pts(d)}" fill="${fit ? 'rgba(141,181,116,.35)' : 'none'}" stroke="#FFFFFF" stroke-width="${fit ? 2.2 : 0.9}" opacity="${fit ? 1 : .75}"/>`;
+    if (!occ.has(key)) { const [x, y] = spotP(sp); s += miniGlyphs(x, y, info); }
+  }
+  return s;
+}
+function surfacePills(cfg) {
+  const off = { shelf: [-4, -92], ledge: [8, -72] }; let s = '';
+  for (const key of ['shelf', 'ledge']) { const [x, y] = spotP(SPOTS[key]), info = spotInfo(key, cfg); s += needs(info.light, info.hum, x + off[key][0], y + off[key][1], fits(info, cfg.wants)); }
+  return s;
+}
+function needs(light, hum, x = 0, y = 0, fit = false) {
+  let s = `<g transform="translate(${f(x)},${f(y)})"><rect x="-25" y="-15" width="50" height="30" rx="10" fill="${C.white}" stroke="${fit ? C.leaf : '#E3D3BC'}" stroke-width="${fit ? 2.2 : 1.2}"/>`;
+  for (let i = 0; i < 3; i++) s += sunIcon(-12 + i * 12, -6.5, i < light);
+  for (let i = 0; i < 3; i++) s += dropIcon(-12 + i * 12, 7, i < hum);
+  return s + '</g>';
+}
+function groupHalo(id, keys) {
+  let s = '';
+  for (const k of keys) { const [x, y] = spotP(SPOTS[k]); s += `<ellipse cx="${f(x)}" cy="${f(y - 2)}" rx="34" ry="16" fill="${C.frost}" opacity=".55" filter="url(#${id}blur3)"/>`; }
+  seed = 21; for (const k of keys) { const [x, y] = spotP(SPOTS[k]); for (let i = 0; i < 9; i++) s += `<circle cx="${f(x - 30 + rnd() * 60)}" cy="${f(y - 6 - rnd() * 40)}" r="${f(0.9 + rnd())}" fill="#BFD7E6" opacity=".9"/>`; }
+  return s;
+}
+
+// ---------- plants ----------
+function plant(id, kind, key, st) {
+  const sp = SPOTS[key], [bx, by] = spotP(sp), k = sp.k;
+  const pot = { cactus: terracottaPot(), fern: whitePot(), calathea: basketPot(), monstera: `<g transform="scale(1.3)">${terracottaPot()}</g>` }[kind];
+  const top = { cactus: 23, fern: 19, calathea: 21, monstera: 30 }[kind];
+  let body = kind === 'cactus' ? cactus(st.happy) : kind === 'fern' ? fern(st.happy) : kind === 'monstera' ? monstera() : calathea(id, st.happy, st.mites || 0);
+  if (st.mealy) body += mealybugs(st.mealy * 5);
+  const lift = st.lifted ? 12 : 0, sc = st.lifted ? 1.06 : 1;
+  let s = `<g transform="translate(${f(bx)},${f(by)}) scale(${k})">`;
+  s += `<ellipse cx="0" cy="1" rx="${st.lifted ? 19 : kind === 'monstera' ? 20 : 15}" ry="${st.lifted ? 6 : 4.5}" fill="${C.text}" opacity="${st.lifted ? .1 : .2}" filter="url(#${id}blur3)"/>`;
+  if (st.lifted) s += `<ellipse cx="0" cy="0" rx="20" ry="8" fill="none" stroke="${C.white}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s += `<g class="${st.lifted ? 'lift' : ''}"><g transform="translate(0,${-lift}) scale(${sc})">${pot}<g transform="translate(0,${-top})"><g class="${st.happy ? 'sway ' + (st.v || '') : ''}">${body}</g></g></g></g>`;
+  if (st.badges) { const h = top + { cactus: 46, fern: 26, calathea: 34, monstera: 88 }[kind]; let x = 14; for (const b of st.badges) { BADGES.push(badge(bx + x * k, by - (h + 2) * k, b)); x += 21; } }
+  return s + '</g>';
+}
+
+// ---------- frames ----------
+let BADGES = [];
+function frame(n, cfg) {
+  const id = 'f' + n + '_';
+  seed = 7;
+  let s = `<svg class="room" viewBox="0 0 390 350" xmlns="http://www.w3.org/2000/svg">` + room(id, cfg);
+  if (cfg.picked) s += tileOverlay(id, cfg);
+  if (cfg.group) s += groupHalo(id, cfg.group);
+  const sorted = [...cfg.plants].sort((a, b) => (SPOTS[a.spot].x + SPOTS[a.spot].y) - (SPOTS[b.spot].x + SPOTS[b.spot].y));
+  for (const pl of sorted) s += plant(id, pl.kind, pl.spot, pl);
+  s += lamp(id);
+  s += BADGES.join(''); BADGES = [];
+  if (cfg.picked) s += surfacePills(cfg);
+  s += '</svg>';
+  const cal = [1, 2, 3].map(d => `<div class="${d < cfg.day ? 'past' : d === cfg.day ? 'now' : ''}">Day ${d}<small>${d < cfg.day ? 'done' : d === cfg.day ? 'today' : (cfg.events && cfg.events[d]) || 'calm'}</small></div>`).join('');
+  const moves = cfg.moves ? `<span class="moves">${cfg.moves[1] - cfg.moves[0]} move left today ${Array.from({ length: cfg.moves[1] }, (_, i) => `<i class="${i < cfg.moves[0] ? 'used' : ''}"></i>`).join('')}</span>` : '';
+  const rooms = cfg.rooms ? `<div class="rooms"><div class="on">Living room</div><div>Kitchen<b><svg width="14" height="14" viewBox="-9.5 -9.5 19 19">${badge(0, 0, 'droop').replace(/<circle r="9.5"[^>]*\/>/, '')}</svg></b></div></div>` : '';
+  return `<figure><figcaption>${cfg.caption}</figcaption><div class="phone">
+    <div class="top"><div class="lvl">${cfg.lvl || 'LEVEL 1'}<b>${cfg.name || 'First frost'}</b></div><div class="day">Day ${cfg.day} of 3${moves}</div></div>
+    ${rooms}${s}<div class="cal">${cal}</div><div class="note">${cfg.note}</div>
+    <div class="btns">${cfg.buttons}</div></div></figure>`;
+}
+
+const btns = '<button class="sec">Reset level</button><button class="pri">Next day</button>';
+const wantsRow = `<div class="wants">Calathea wants <svg width="54" height="34" viewBox="-27 -17 54 34">${needs(1, 3)}</svg></div>`;
+document.getElementById('frames').innerHTML = [
+  frame(1, { caption: '1 · Level 1, day 2: something is off', day: 2,
+    plants: [{ kind: 'calathea', spot: 't1_2', happy: false, mites: 1, badges: ['droop', 'mite'] },
+             { kind: 'cactus', spot: 'shelf', happy: false, badges: ['droop'] },
+             { kind: 'fern', spot: 'ledge', happy: true, badges: ['happy'] }],
+    note: 'Fine webs on the calathea. Spider mites love the dry, sunny window.', buttons: btns }),
+  frame(2, { caption: '2 · The calathea picked up: every tile and shelf shows its light and humidity', day: 2, picked: true, wants: { light: 1, hum: 3 },
+    plants: [{ kind: 'calathea', spot: 't1_2', happy: false, mites: 1, lifted: true },
+             { kind: 'cactus', spot: 'shelf', happy: false },
+             { kind: 'fern', spot: 'ledge', happy: true, v: 'b' }],
+    note: `Light comes from the sun patch. A green outline means a spot it would love.${wantsRow}`, buttons: btns }),
+  frame(3, { caption: '3 · Preview of a later level: shade, grouping, moves per day, two rooms', day: 2, lvl: 'LEVEL 4', name: 'Deep winter',
+    rooms: true, moves: [1, 2], events: { 3: 'heating on' },
+    shade: [{ x: 0.9, y: 4.5, len: 4.6, half: 0.8 }], group: ['t1_2', 't1_3'],
+    plants: [{ kind: 'monstera', spot: 't0_2', happy: true, badges: ['happy'] },
+             { kind: 'calathea', spot: 't1_2', happy: true, v: 'c', badges: ['happy'] },
+             { kind: 'fern', spot: 't1_3', happy: true, v: 'b', mealy: 1, badges: ['happy', 'mealy'] },
+             { kind: 'cactus', spot: 't3_2', happy: true, badges: ['happy'] }],
+    note: 'The monstera shades the calathea, so it can sit by the window. The new fern brought mealybugs: grouped plants share humid air, and bugs.', buttons: btns }),
+].join('');
+
+document.getElementById('palette').innerHTML = Object.entries({ 'wall white': C.wall, 'wall shade': C.wallS, sand: C.sand, 'sand shade': C.sandS, oak: C.oak, 'oak shade': C.oakS, rattan: C.rattan, black: C.black, terracotta: C.terra, 'leaf light': C.leafL, leaf: C.leaf, 'leaf dark': C.leafD, 'sun patch': C.sunPatch, sky: C.sky, mountain: C.mount, 'sun badge': C.sunB, 'water badge': C.dropB })
+  .map(([k, v]) => `<span><i style="background:${v}"></i>${k} ${v}</span>`).join('');
+</script>
+</body>
+</html>

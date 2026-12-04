@@ -2,7 +2,7 @@
 
 - **One command checks everything:** `bun run check` runs type checks and every test. Every change keeps it green.
 - **Tests:** every behavior change comes with a test that fails without it. Tests are `*.test.ts` beside the code. Game rules (moods, pest stages, spreading, clearing, calendar events, helpers, solved) are tested on the pure simulation by applying moves and advancing days, never through the DOM.
-- **Every level is proven:** adding or changing a level comes with the solver test passing for it: solvable, fewest moves reported, and (from level 2 on) neither "preferred light, ignore pests" nor the previous level's solving layout solves it.
+- **Every level is proven:** adding or changing a level comes with the solver test passing for it: solvable, fewest moves reported, and (from level 2 on) neither "preferred light, ignore pests" nor the previous level's solving layout solves it; from level 3 on, it needs at least 3 moves and at most 5% of a fixed-seed sample of 1,000 random layouts solves it.
 - **Deterministic game logic:** the simulation never reads `Date.now`, `Math.random` or the DOM. The same moves on the same level always give the same result.
 - **Levels are data:** a level is defined in the level list, not by code branches for that level.
 - **Runs everywhere:** commands and scripts work on Windows, macOS and Linux, and CI runs the checks on Linux and Windows. No bash-only scripts in the app, and no hard-coded paths or path separators. Tests that write files clean up their temporary folders.
