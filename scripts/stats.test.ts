@@ -69,9 +69,9 @@ test("an empty log gives the zero lines", () => {
   ]);
 });
 
-const run = (path: string) =>
-  Bun.spawnSync([process.execPath, join(import.meta.dir, "stats.ts"), path], {
-    cwd: join(import.meta.dir, ".."),
+const run = (cwd: string, ...args: string[]) =>
+  Bun.spawnSync([process.execPath, join(import.meta.dir, "stats.ts"), ...args], {
+    cwd,
     stdout: "pipe",
     stderr: "pipe",
   });
@@ -85,25 +85,36 @@ const inTempDir = (use: (dir: string) => void) => {
   }
 };
 
+const sampleLines = () => [
+  "play_days: 4",
+  "levels_started: 2",
+  `levels_solved: 1/${LEVELS.length} (${Math.round(100 / LEVELS.length)}%)`,
+  "median_attempts_per_solved_level: 4",
+  "abandoned_levels: 1",
+];
+
 test("the command prints the five lines for the log at the given path", () => {
   inTempDir((dir) => {
-    const path = join(dir, "playlog.json");
+    const path = join(dir, "sample.json");
     writeFileSync(path, playlogJson(sample));
-    const p = run(path);
+    const p = run(tmpdir(), path);
     expect(p.exitCode).toBe(0);
-    expect(p.stdout.toString().trim().split(/\r?\n/)).toEqual([
-      "play_days: 4",
-      "levels_started: 2",
-      `levels_solved: 1/${LEVELS.length} (${Math.round(100 / LEVELS.length)}%)`,
-      "median_attempts_per_solved_level: 4",
-      "abandoned_levels: 1",
-    ]);
+    expect(p.stdout.toString().trim().split(/\r?\n/)).toEqual(sampleLines());
+  });
+});
+
+test("with no path the command reads playlog.json in the folder it runs in", () => {
+  inTempDir((dir) => {
+    writeFileSync(join(dir, "playlog.json"), playlogJson(sample));
+    const p = run(dir);
+    expect(p.exitCode).toBe(0);
+    expect(p.stdout.toString().trim().split(/\r?\n/)).toEqual(sampleLines());
   });
 });
 
 test("with no log file the command prints the zero lines against the game's level count", () => {
   inTempDir((dir) => {
-    const p = run(join(dir, "playlog.json"));
+    const p = run(dir, join(dir, "playlog.json"));
     expect(p.exitCode).toBe(0);
     expect(p.stdout.toString().trim().split(/\r?\n/)).toEqual([
       "play_days: 0",
@@ -119,7 +130,7 @@ test("a file that is not a play log fails loudly instead of printing zeros", () 
   inTempDir((dir) => {
     const path = join(dir, "playlog.json");
     writeFileSync(path, "not json");
-    const p = run(path);
+    const p = run(dir, path);
     expect(p.exitCode).not.toBe(0);
     expect(p.stdout.toString()).toBe("");
     expect(p.stderr.toString()).toContain("is not a play log");

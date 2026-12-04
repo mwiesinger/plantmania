@@ -1,7 +1,7 @@
 // `bun run stats [path]`: prints the bet's five numbers (PRD.md, "The bet") from one player's exported play log,
-// `playlog.json` in the project folder unless a path is given. With no file it prints the same five lines with zeros.
+// `playlog.json` in the working folder unless a path is given (`bun run` works in the project folder). With no file
+// it prints the same five lines with zeros.
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 import { LEVELS } from "../src/web/game/levels";
 import { EVENT_TYPES, type PlayEvent } from "../src/web/game/playlog";
 
@@ -43,7 +43,7 @@ function median(values: number[]): number {
 }
 
 if (import.meta.main) {
-  const path = process.argv[2] ?? join(import.meta.dir, "..", "playlog.json");
+  const path = process.argv[2] ?? "playlog.json";
   let events: PlayEvent[] = [];
   if (existsSync(path)) {
     try {
