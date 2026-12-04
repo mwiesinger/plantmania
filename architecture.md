@@ -14,6 +14,7 @@
 - Health: `GET /health` answers `200 ok` once the server is ready.
 - Test everything: `bun run check` (`tsc --noEmit`, then `bun test`). CI runs exactly this.
 - The bet's command: `bun run stats` (reads `playlog.json` in the project folder) or `bun run stats <path-to-playlog.json>`.
+  A relative path is read from the project folder (where `bun run` runs scripts, even from a subfolder); a path given that does not exist fails with `stats: <path> not found`, exit 1.
 - Publishing (Phase 3): a CI job builds `dist/` and publishes it to GitHub Pages on every merge to `main`.
 
 ## Shape
