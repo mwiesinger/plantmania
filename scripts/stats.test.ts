@@ -15,8 +15,9 @@ const ev = (type: EventType, level: string, date: string, at = `${date}T09:00:00
 });
 
 // Hand count: first-frost is opened, reset, reopened (a reload, on an evening whose UTC instant is already the
-// next day), reset again, then solved: 4 attempts. It is replayed after the solve, which adds nothing.
-// window-sill is opened and reset but never solved. Levels are started on Dec 25, 26, 27 and 28: 4 play days.
+// next day), reset again, then solved: 4 attempts. It is replayed after the solve, which adds nothing; that replay
+// is solved on Dec 29 without a level being started that day. window-sill is opened and reset but never solved.
+// Levels are started on Dec 25, 26, 27 and 28: 4 play days (Dec 29 is not one).
 const sample: PlayEvent[] = [
   ev(STARTED, "first-frost", "2026-12-25"),
   ev(RESET, "first-frost", "2026-12-25"),
@@ -27,7 +28,7 @@ const sample: PlayEvent[] = [
   ev(RESET, "window-sill", "2026-12-27"),
   ev(STARTED, "first-frost", "2026-12-28"),
   ev(RESET, "first-frost", "2026-12-28"),
-  ev(SOLVED, "first-frost", "2026-12-28"),
+  ev(SOLVED, "first-frost", "2026-12-29"),
 ];
 
 test("the sample log gives the hand-counted numbers", () => {
@@ -41,11 +42,14 @@ test("the sample log gives the hand-counted numbers", () => {
 });
 
 test("the median and the percent are rounded to whole numbers", () => {
+  // a takes 2 attempts and b takes 5: the median is 3.5, which rounds to 4.
   const twoSolved = [
     ev(STARTED, "a", "2026-12-25"),
     ev(RESET, "a", "2026-12-25"),
     ev(SOLVED, "a", "2026-12-25"),
     ev(STARTED, "b", "2026-12-25"),
+    ev(RESET, "b", "2026-12-25"),
+    ev(RESET, "b", "2026-12-25"),
     ev(RESET, "b", "2026-12-25"),
     ev(RESET, "b", "2026-12-25"),
     ev(SOLVED, "b", "2026-12-25"),
@@ -54,7 +58,7 @@ test("the median and the percent are rounded to whole numbers", () => {
     "play_days: 1",
     "levels_started: 2",
     "levels_solved: 2/12 (17%)",
-    "median_attempts_per_solved_level: 3",
+    "median_attempts_per_solved_level: 4",
     "abandoned_levels: 0",
   ]);
 });
