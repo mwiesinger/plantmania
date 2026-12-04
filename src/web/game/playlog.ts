@@ -28,31 +28,40 @@ const KEY = "plantmania.playlog";
 
 export type Playlog = ReturnType<typeof openPlaylog>;
 
-/** Opens the log kept in storage. When storage can't be read or written, play goes on, the log keeps this
- * session's events in memory, and `saved` turns false for the rest of the session. */
+/** Opens the log kept in storage. Storage is read again before every append and every export, so pages open
+ * side by side (another tab, an older tab) add to one log instead of overwriting each other. When storage can't
+ * be read or written, play goes on, this session's events are kept in memory, and `saved` turns false for the
+ * rest of the session. */
 export function openPlaylog(storage: StorageLike | null, now: () => Date = () => new Date()) {
   let saved = storage !== null;
   let all: PlayEvent[] = [];
-  try {
-    const stored = storage?.getItem(KEY);
-    if (stored != null) {
-      const parsed: unknown = JSON.parse(stored);
-      if (Array.isArray(parsed)) all = parsed;
-      else saved = false;
+  // Takes the stored log as the current one; on trouble, stops using storage and keeps what is in memory.
+  const reread = () => {
+    if (!saved) return;
+    try {
+      const parsed: unknown = JSON.parse(storage!.getItem(KEY) ?? "[]");
+      if (!Array.isArray(parsed)) throw new Error("the stored play log is not a list");
+      all = parsed;
+    } catch {
+      saved = false;
     }
-  } catch {
-    saved = false;
-  }
+  };
+  reread();
   return {
     append(type: EventType, level: string): void {
+      reread();
       all.push(playEvent(type, level, now()));
+      if (!saved) return;
       try {
-        storage?.setItem(KEY, JSON.stringify(all));
+        storage!.setItem(KEY, JSON.stringify(all));
       } catch {
         saved = false;
       }
     },
-    events: (): readonly PlayEvent[] => all,
+    events(): readonly PlayEvent[] {
+      reread();
+      return all;
+    },
     get saved(): boolean {
       return saved;
     },

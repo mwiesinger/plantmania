@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { EVENT_TYPES, openPlaylog, playEvent, playlogJson, type StorageLike } from "./playlog";
+import { EVENT_TYPES, openPlaylog, playEvent, playlogJson, type EventType, type StorageLike } from "./playlog";
 
 const KEY = "plantmania.playlog";
 const fakeStorage = (): StorageLike & { map: Map<string, string> } => {
@@ -16,14 +16,23 @@ test("the event names are the three the bet counts", () => {
 });
 
 test("an event holds its type, level id, timestamp and the player's local date", () => {
-  const lateEvening = new Date(2026, 11, 24, 23, 59);
-  expect(playEvent("level_started", "first-frost", lateEvening)).toEqual({
-    type: "level_started",
-    level: "first-frost",
-    at: lateEvening.toISOString(),
-    date: "2026-12-24",
-  });
-  expect(playEvent("level_solved", "first-frost", new Date(2027, 0, 7, 0, 1)).date).toBe("2027-01-07");
+  // Late evening west of UTC is already the next day in UTC, so only the local date gives December 24.
+  const zone = process.env.TZ;
+  process.env.TZ = "America/Los_Angeles";
+  try {
+    const lateEvening = new Date(2026, 11, 24, 23, 59);
+    expect(lateEvening.toISOString().slice(0, 10)).toBe("2026-12-25");
+    expect(playEvent("level_started", "first-frost", lateEvening)).toEqual({
+      type: "level_started",
+      level: "first-frost",
+      at: lateEvening.toISOString(),
+      date: "2026-12-24",
+    });
+    expect(playEvent("level_solved", "first-frost", new Date(2027, 0, 7, 0, 1)).date).toBe("2027-01-07");
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
 });
 
 test("appending keeps events in order and stores them", () => {
@@ -84,6 +93,21 @@ test("an unreadable stored log starts empty and says it isn't saved", () => {
     setItem: () => {},
   };
   expect(openPlaylog(blocked, clock()).saved).toBe(false);
+});
+
+test("two pages open on one log both add to it", () => {
+  const storage = fakeStorage();
+  const now = clock();
+  const older = openPlaylog(storage, now);
+  older.append("level_started", "first-frost");
+  const newer = openPlaylog(storage, now);
+  newer.append("level_started", "first-frost");
+  newer.append("level_solved", "first-frost");
+  older.append("attempt_reset", "first-frost");
+  const types: EventType[] = ["level_started", "level_started", "level_solved", "attempt_reset"];
+  expect(JSON.parse(storage.map.get(KEY)!).map((e: { type: string }) => e.type)).toEqual(types);
+  expect(older.events().map((e) => e.type)).toEqual(types);
+  expect(newer.events().map((e) => e.type)).toEqual(types);
 });
 
 test("the exported file is every event, in order", () => {
