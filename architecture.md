@@ -4,7 +4,7 @@
 - Bun (runtime, package manager, test runner), TypeScript strict, Vite for the browser build, plain DOM and inline SVG for the game (no UI or game framework, no 3D or game engine).
 - Why: the bootcamp's supported stack, with the same commands on Windows, macOS and Linux. A tap-to-place puzzle needs no framework; plain DOM keeps it small. SVG draws the detailed dollhouse rooms sharp at any size, with every spot and plant a tappable element.
 - No database and no API. The game is a static site; the small Bun server from the scaffold stays only to serve the built game and `/health` locally for the factory's app checks.
-- Phase 1 replaces the placeholder React screen: `src/web/main.tsx` mounts the game into the page with plain DOM. React may be removed from the dependencies once nothing imports it.
+- The scaffold's placeholder React screen is gone, and React with it: `src/web/main.ts` mounts the game into the page with plain DOM.
 
 ## How it runs
 - Install: `bun install`
@@ -18,7 +18,7 @@
 
 ## Shape
 - Browser only: the game runs entirely in the page and keeps its state in the browser's local storage.
-- `src/web/main.tsx`: entry; mounts the game.
+- `src/web/main.ts`: entry; mounts the game.
 - `src/web/game/`: the game in plain TypeScript.
   - `rules`: the pure simulation. Given a level and a state (where each plant is, the day, pest stages), it says each plant's mood and advances one day (pests appear, grow, spread, clear; calendar events apply). A floor tile's light comes from the window's sun patch, minus the shadows of tall plants; a spot's humidity rises with each neighbouring plant. No DOM, no clock, no randomness, so `bun test` covers it.
   - `levels`: the level list, in play order. The rooms and spots (floor tiles and surfaces; light, humidity, which spots neighbour each other; spots in different rooms are never neighbours) are defined once; each level is data on top: its stage of the year (which changes spot light and humidity), the plants it adds (preferred light and humidity, tolerances, any pests they arrive with), default positions for plants not carried over, length in days, calendar events, helpers. The stats command reads the total from this list.
