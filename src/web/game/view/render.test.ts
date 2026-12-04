@@ -4,7 +4,7 @@ import { C } from "../art/palette";
 import { sunPatch } from "../rules/light";
 import { LEVELS } from "../levels";
 import { move, nextDay, spots, start } from "../rules/game";
-import { renderRoom, renderScreen } from "./render";
+import { renderPlaylog, renderRoom, renderScreen } from "./render";
 
 const level = LEVELS[0]!;
 const count = (s: string, part: string) => s.split(part).length - 1;
@@ -51,4 +51,16 @@ test("the screen shows the day, the buttons and, after the last day, a kind outc
   state = move(level, state, "fern", "shelf-top");
   state = move(level, state, "cactus", "tile-2-2");
   expect(renderScreen(level, days3(state), null)).toContain("Solved!");
+});
+
+test("below the controls: Export play log, and a kind notice only when saving isn't working", () => {
+  const saved = renderPlaylog(true);
+  expect(saved).toContain('data-action="export"');
+  expect(saved).toContain("Export play log");
+  expect(saved).not.toContain("notice");
+
+  const unsaved = renderPlaylog(false);
+  expect(unsaved).toContain('data-action="export"');
+  expect(unsaved).toContain('class="notice"');
+  expect(unsaved).not.toMatch(/fail|wrong|dead|game over/i);
 });
