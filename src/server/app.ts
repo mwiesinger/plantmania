@@ -1,11 +1,9 @@
 import { Hono } from "hono";
-import type { Database } from "bun:sqlite";
-import { countEvents } from "./db";
 
-// The API. Every route the UI calls lives under /api. /health answers once the app can serve.
-export function createApp(db: Database): Hono {
+// The server's own routes: only /health, which answers once the app can serve. There is no API;
+// main.ts adds the built game from dist/.
+export function createApp(): Hono {
   const app = new Hono();
   app.get("/health", (c) => c.text("ok"));
-  app.get("/api/events/count", (c) => c.json(countEvents(db)));
   return app;
 }
